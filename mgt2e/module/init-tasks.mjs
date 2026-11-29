@@ -166,6 +166,7 @@ export function initStatusEffects() {
     // Standard effects
     CONFIG.statusEffects.push({
         id: "dead",
+        tint: "#FF0000",
         name: "EFFECT.StatusDead",
         img: "icons/svg/skull.svg",
     });

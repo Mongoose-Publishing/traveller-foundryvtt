@@ -889,8 +889,11 @@ export class MgT2Actor extends Actor {
           console.log("Ablating armour ");
           let i = this.items.get(options.ablatItemId);
           this.applyAnyAblatDamage(options, i);
-
       }
+      if (this.type === "creature" && this.hasCreatureTrait("inanimate")) {
+          return;
+      }
+
       if (options.directChaDamage) {
           // Damage it to be applied to specific characteristics, not
           // using the usual END/STR/DEX chain.
@@ -1081,6 +1084,18 @@ export class MgT2Actor extends Actor {
       let wasInjured = this.effects.find(e => e.name === "injured");
       let wasUnconscious = this.effects.find(e => e.name === "unconscious");
       let wasDead = this.effects.find(e => e.name === "dead");
+
+      if (this.type === "creature" && this.hasCreatureTrait("inanimate")) {
+          // Inanimate items are simpler.
+          if (stun) {
+              // Do nothing.
+              return;
+          }
+          hits.damage += damage;
+          hits.value = hits.max - hits.damage;
+          this.update({"system.hits": this.system.hits});
+          return;
+      }
 
       if (stun) {
           if (!hits.tmpDamage) {
@@ -1874,6 +1889,7 @@ export class MgT2Actor extends Actor {
                 img: statusEffect.img,
                 changes: (changes && changes.length > 0)?changes:null,
                 statuses: [ status ],
+                tint: statusEffect.tint?statusEffect.tint:null,
                 showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON?.ALWAYS,
                 flags: {
                     "core": {
@@ -1888,7 +1904,6 @@ export class MgT2Actor extends Actor {
                 }
             }]);
         } else if (effect) {
-            console.log("Deleting effect");
             try {
                 await effect.delete();
                 return true;
