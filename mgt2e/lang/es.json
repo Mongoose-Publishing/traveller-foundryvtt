@@ -457,10 +457,9 @@
   "MGT2.WorldSheet.Broker": "Bróker:",
   "MGT2.WorldSheet.Streetwise": "Callejear:",
   "MGT2.WorldSheet.DropBroker": "Arrastra un Actor para establecer como Comerciante (Bróker) para la nave",
-  "MGT2.WorldSheet.DropStreetwise": "Arrastra un Actor para establecer como Guía local (Callejear) para la nave",
+  "MGT2.WorldSheet.DropStreetwise": "Arrastra un actor para establecer la Habilidad de Callejear para la nave",
   "MGT2.WorldSheet.TradeFolder": "Carpeta de Comercio",
   "MGT2.WorldSheet.TradeFolderHint": "Nombre de la carpeta de artículos de carga para usar como bienes comerciales especulativos en este Mundo",
-  "MGT2.WorldSheet.DropStreetwise": "Arrastra un actor para establecer la Habilidad de Callejear para la nave",
   "MGT2.WorldSheet.LocalGoods": "Bienes Locales",
   "MGT2.WorldSheet.Atmosphere.Composition.0": "Ninguna",
   "MGT2.WorldSheet.Atmosphere.Composition.1": "Traza",
@@ -1891,7 +1890,6 @@
   "MGT2.EffectTitle.EFFECT.Hiding": "Bono de Cobertura por la armadura",
   "MGT2.EffectTitle.EFFECT.Dodge": "MD en el siguiente ataque recibido",
   "MGT2.EffectTitle.EFFECT.Aiming": "Bonificación por apuntar",  
-  "EFFECT.Injured": "Herido",  
   "EFFECT.Destroyed": "Destruido",
   "EFFECT.FirstAid": "Primeros Auxilios",
   "EFFECT.Surgery": "Cirugía",
@@ -2021,5 +2019,7 @@
   "MGT2.DamageDialog.Done": "Done",
   "MGT2.DamageDialog.Hits": "HITS",
 
-  "MGT2.Vehicle.Core.ControlSystemsBasic": "Basic ({level})"
+  "MGT2.Vehicle.Core.ControlSystemsBasic": "Basic ({level})",
+
+  "Cancel": "Cancelar"
 }

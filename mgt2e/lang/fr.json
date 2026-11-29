@@ -1754,5 +1754,7 @@
   "MGT2.DamageDialog.Done": "Done",
   "MGT2.DamageDialog.Hits": "HITS",
 
-  "MGT2.Vehicle.Core.ControlSystemsBasic": "Basic ({level})"
+  "MGT2.Vehicle.Core.ControlSystemsBasic": "Basic ({level})",
+
+  "Cancel": "Annuler"
 }

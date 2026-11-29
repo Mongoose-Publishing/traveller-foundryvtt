@@ -7,7 +7,7 @@ export class MgT2VehicleDamageDialog extends Application {
         options.template = "systems/mgt2e/templates/vehicle-damage-dialog.html";
         options.width = "auto";
         options.height = "auto";
-        options.title = game.i18n.localize("MGT2.VehicleDamageDialog.Title");
+        options.title = game.i18n.localize("MGT2.Dialog.VehicleDamage");
         options.shareable = true;
         options.popOut = true;
         options.resizable = true;
