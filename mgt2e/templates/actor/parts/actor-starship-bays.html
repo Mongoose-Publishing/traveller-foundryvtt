@@ -32,15 +32,15 @@
                             {{ship.ship.name}} x{{ship.quantity}}
                         </h4>
                         <img class="embedded-actor-portrait actor-draggable" data-actor-id="{{ship.ship._id}}" title="{{ship.ship.name}}" src="{{ship.ship.img}}"/>
-                        {{ship.ship.system.spacecraft.dtons}}dt
-                        {{#if ship.ship.system.spacecraft.mdrive}} / {{ship.ship.system.spacecraft.mdrive}}G {{/if}}
-                        {{#if ship.ship.system.spacecraft.jdrive}} / J-{{ship.ship.system.spacecraft.jdrive}} {{/if}}
+                        {{localize 'MGT2.Spacecraft.ShipTonnage' dtons=ship.ship.system.spacecraft.dtons}}
+                        {{#if ship.ship.system.spacecraft.mdrive}}{{localize 'MGT2.Spacecraft.ShipMDrive' mdrive=ship.ship.system.spacecraft.mdrive}}{{/if}}
+                        {{#if ship.ship.system.spacecraft.jdrive}}{{localize 'MGT2.Spacecraft.ShipJDrive' jdrive=ship.ship.system.spacecraft.jdrive}}{{/if}}
                         <div class="item-controls">
-                            <a class="item-control docked-plus" title="Remove Ship">
+                            <a class="item-control docked-plus" title="{{localize 'MGT2.Spacecraft.RemoveShip'}}">
                                 <i class="fas fa-plus"></i></a>
-                            <a class="item-control docked-minus" title="Remove Ship">
+                            <a class="item-control docked-minus" title="{{localize 'MGT2.Spacecraft.RemoveShip'}}">
                                 <i class="fas fa-minus"></i></a>
-                            <a class="item-control docked-delete" title="Remove Ship">
+                            <a class="item-control docked-delete" title="{{localize 'MGT2.Spacecraft.RemoveShip'}}">
                                 <i class="fas fa-trash"></i></a>
                         </div>
                     </li>
@@ -71,7 +71,7 @@
 
                         <br/>
                         <div class="item-controls">
-                            <a class="item-control docked-delete" title="Remove Vehicle">
+                            <a class="item-control docked-delete" title="{{localize 'MGT2.Spacecraft.RemoveVehicle'}}">
                                 <i class="fas fa-trash"></i></a>
                         </div>
                     </li>
@@ -133,8 +133,8 @@
                             {{/if}}
                         {{/if}}
                         <div class="item-controls">
-                            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                            <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+                            <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
                         </div>
                     </li>
                     {{/each}}

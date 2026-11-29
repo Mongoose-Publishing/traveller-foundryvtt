@@ -5,7 +5,7 @@
 </select>
 <br/>
 {{/if}}
-<h3>Crew</h3>
+<h3>{{localize 'MGT2.TravellerSheet.ShipsCrew'}}</h3>
 
 {{#if crew}}
     <ol class="items-list actor-crew-list grid grid-2col">
@@ -23,11 +23,11 @@
                     {{{showCrewInfo ../actor crewMember}}}
                     <br/>
                     <div class="item-controls">
-                        <a class="item-control crew-passenger" title="Make passenger">
+                        <a class="item-control crew-passenger" title="{{localize 'MGT2.Crew.MakePassenger'}}">
                             <i class="fas fa-suitcase"></i></a>
-                        <a class="item-control crew-edit" title="Edit Crew Position">
+                        <a class="item-control crew-edit" title="{{localize 'MGT2.Crew.EditPosition'}}">
                             <i class="fas fa-edit"></i></a>
-                        <a class="item-control crew-delete" title="Remove Crew">
+                        <a class="item-control crew-delete" title="{{localize 'MGT2.Crew.RemoveCrew'}}">
                             <i class="fas fa-trash"></i></a>
                     </div>
                 </li>
@@ -46,11 +46,11 @@
                 {{{showCrewInfo ../actor crewMember}}}
                 <br/>
                 <div class="item-controls">
-                    <a class="item-control crew-passenger" title="Make passenger">
+                    <a class="item-control crew-passenger" title="{{localize 'MGT2.Crew.MakePassenger'}}">
                         <i class="fas fa-suitcase"></i></a>
-                    <a class="item-control crew-edit" title="Edit Crew Position">
+                    <a class="item-control crew-edit" title="{{localize 'MGT2.Crew.EditPosition'}}">
                         <i class="fas fa-edit"></i></a>
-                    <a class="item-control crew-delete" title="Remove Crew">
+                    <a class="item-control crew-delete" title="{{localize 'MGT2.Crew.RemoveCrew'}}">
                         <i class="fas fa-trash"></i></a>
                 </div>
             </li>
@@ -67,7 +67,7 @@
 <br/>
 
 {{#if passengers}}
-    <h3>Passengers</h3>
+    <h3>{{localize 'MGT2.Vehicle.Sheet.Passengers'}}</h3>
 
     <ol class="items-list actor-crew-list grid grid-3col">
         {{#each passengers as |crewMember|}}
@@ -80,10 +80,7 @@
 
             {{#if crewMember.system.meta}}
                 <div>{{crewMember.system.meta.destinationName}}</div>
-                <div>
-                    Cr{{prettyNumber crewMember.system.meta.price 0 false}} /
-                    {{crewMember.system.meta.passage}}
-                </div>
+                <div>{{localize 'MGT2.Spacecraft.PassagePrice' price=(prettyNumber crewMember.system.meta.price 0 false) passage=crewMember.system.meta.passage}}</div>
                 <div>{{crewMember.system.sophont.species}} / {{crewMember.system.sophont.profession}}</div>
             {{else}}
                 {{#if crewMember.system.sophont.species}}
@@ -96,10 +93,10 @@
 
             <div class="item-controls">
                 {{#unless crewMember.system.meta}}
-                    <a class="item-control passenger-crew" title="Make crew">
+                    <a class="item-control passenger-crew" title="{{localize 'MGT2.Crew.MakeCrew'}}">
                         <i class="fas fa-person-military-pointing"></i></a>
                 {{/unless}}
-                <a class="item-control passenger-delete" title="Remove Crew">
+                <a class="item-control passenger-delete" title="{{localize 'MGT2.Crew.RemoveCrew'}}">
                     <i class="fas fa-trash"></i></a>
             </div>
         </li>

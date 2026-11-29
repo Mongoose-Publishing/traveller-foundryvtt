@@ -1,29 +1,29 @@
 <section class="tab {{tab.cssClass}} scrollable" data-group="primary" data-tab="combat">
-    <h4>Armour</h4>
+    <h4>{{localize 'MGT2.TravellerSheet.Armour'}}</h4>
 
     <div class="grid grid-6col">
         <div class="resource flex-group-center">
-            <label class="field-label">Front</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.Face.front'}}</label>
             <span>{{system.vehicle.armour.front}}</span>
         </div>
         <div class="resource flex-group-center">
-            <label class="field-label">Aft</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.Face.rear'}}</label>
             <span>{{system.vehicle.armour.rear}}</span>
         </div>
         <div class="resource flex-group-center">
-            <label class="field-label">Port</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.Face.port'}}</label>
             <span>{{system.vehicle.armour.port}}</span>
         </div>
         <div class="resource flex-group-center">
-            <label class="field-label">Starboard</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.Face.starboard'}}</label>
             <span>{{system.vehicle.armour.starboard}}</span>
         </div>
         <div class="resource flex-group-center">
-            <label class="field-label">Dorsal</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.Face.top'}}</label>
             <span>{{system.vehicle.armour.top}}</span>
         </div>
         <div class="resource flex-group-center">
-            <label class="field-label">Ventral</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.Face.bottom'}}</label>
             <span>{{system.vehicle.armour.bottom}}</span>
         </div>
     </div>
@@ -31,18 +31,18 @@
     <div class="grid grid-4col">
         <div class="grid-span-2">
             <div >
-                <label>Size</label>
+                <label>{{localize 'MGT2.Vehicle.Size'}}</label>
                 <span>{{VEHICLE_SIZE_DM}}</span>
             </div>
 
             <div>
-                <label>Damage</label>
+                <label>{{localize 'MGT2.TravellerSheet.Damage'}}</label>
                 <input type="number" name="system.hits.damage" value="{{system.hits.damage}}"/>
             </div>
         </div>
     </div>
 
-    <h4>Weapons</h4>
+    <h4>{{localize 'MGT2.TravellerSheet.Weapons'}}</h4>
 
     <ol class="vehicle-weapons grid grid-2col">
         {{#each MOUNTS as |mount|}}

@@ -1,9 +1,9 @@
 <div>
     <div>
-        <h2>Vehicle Damage</h2>
+        <h2>{{localize 'MGT2.Dialog.VehicleDamage'}}</h2>
 
-        Target: {{TARGET.name}}<br/>
-        Attack side:
+        {{localize 'MGT2.Vehicle.TargetLabel'}} {{TARGET.name}}<br/>
+        {{localize 'MGT2.Vehicle.AttackSide'}}
         <select data-action="changeFace" name="armourFace">
             {{selectOptions ARMOUR_SELECT selected=armourFace}}
         </select>
@@ -11,31 +11,31 @@
 
     <div class="grid grid-4col">
         <div class="resource flex-group-center">
-            <label class="field-label">Scale</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.Scale'}}</label>
             <span>{{OPTIONS.scale}}</span>
         </div>
 
         <div class="resource flex-group-center">
-            <label class="field-label">Damage</label>
+            <label class="field-label">{{localize 'MGT2.TravellerSheet.Damage'}}</label>
             <span>{{OPTIONS.damage}}</span>
         </div>
 
         <div class="resource flex-group-center">
-            <label class="field-label">Effect</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.Effect'}}</label>
             <span>{{OPTIONS.effect}}</span>
         </div>
 
         <div class="resource flex-group-center">
-            <label class="field-label">Armour</label>
+            <label class="field-label">{{localize 'MGT2.TravellerSheet.Armour'}}</label>
             <span class="armourValue">{{totalArmourValue}}</span>
         </div>
 
         <div class="resource flex-group-center grid-span-2">
-            <label class="field-label">Actual Damage</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.ActualDamage'}}</label>
             <span>{{actualDamage}}</span>
         </div>
         <div class="resource flex-group-center grid-span-2">
-            <label class="field-label">Damage Result</label>
+            <label class="field-label">{{localize 'MGT2.Vehicle.DamageResult'}}</label>
             <span>{{damageEffect}}</span>
         </div>
     </div>
