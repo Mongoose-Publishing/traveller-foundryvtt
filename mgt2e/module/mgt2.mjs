@@ -636,6 +636,18 @@ Hooks.on("updateActor", async (actor, updateData, options, userId) => {
            }
        }
     } else if (foundry.utils.getProperty(updateData, "system.hits")) {
+        if (actor.hasCreatureTrait("inanimate")) {
+            let damage = actor.system.hits.damage;
+            let max = actor.system.hits.max;
+
+            if (damage > max * 10) {
+                actor.setDeadEffect(false);
+                actor.setDestroyedEffect(true);
+            } else if (damage > max) {
+                actor.setDeadEffect(true);
+            }
+            return;
+        }
         if (["npc", "creature"].includes(actor.type)) {
             let hits = Number(actor.system.hits.value);
             let max = Number(actor.system.hits.max);
