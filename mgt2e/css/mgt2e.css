@@ -88,18 +88,17 @@ div.pill-container {
   border-radius: 2px;
 }
 
-.mgt2e .pill-container .trait-pill {
+.mgt2e .pill-container .feature-pill {
   background-color: #f1511b;
   color: white;
 }
 
-.mgt2e .pill-container .trait-pill i {
+.mgt2e .pill-container .feature-pill i {
   background-color: black;
   color: white;
   opacity: 0.5;
   margin-top: 1px;
 }
-
 
 .mgt2e .pill-container .invalid-pill {
   background-color: #909090;

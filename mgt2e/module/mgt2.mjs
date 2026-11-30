@@ -2269,32 +2269,32 @@ Handlebars.registerHelper('showCargoMeta', function(item) {
     return "";
 });
 
-Handlebars.registerHelper('showVehicleFeatures', function(key, traits) {
-    // 'traits' are comma separated list of vehicle traits.
-    console.log("showVehicleFeatures: " + traits);
-    if (!traits || traits==="") {
+Handlebars.registerHelper('showVehicleFeatures', function(key, features) {
+    // 'features' are comma separated list of vehicle features.
+    if (!features || features==="") {
         return "";
     }
     const vehicle = key?.actor?.system?.vehicle;
     const type = vehicle.type;
 
     let html = "";
-    let list = traits.split(",");
+    let list = features.split(",");
+    const traits = CONFIG.MGT2.VEHICLES.TYPE[type].traits;
     for (let i in list) {
         if (list[i].length > 0) {
-            let trait = list[i].trim();
+            let feature = list[i].trim();
 
             let legal = false;
             let required = false;
-            if (CONFIG.MGT2.VEHICLES.TYPE[type]?.allowedFeatures?.includes(trait)) {
+            if (CONFIG.MGT2.VEHICLES.TYPE[type]?.allowedFeatures?.includes(feature)) {
                 legal = true;
             }
 
-            html += `<span class='pill trait-pill ${legal?"":"invalid-pill"}' data-feature-id='${trait}' title='${game.i18n.localize("MGT2.Vehicle.Feature."+trait)}'>`;
-            html += `&nbsp;${game.i18n.localize("MGT2.Vehicle.Feature." + trait)} `;
+            html += `<span class='pill feature-pill ${legal?"":"invalid-pill"}' data-feature-id='${feature}' title='${game.i18n.localize("MGT2.Vehicle.Feature."+feature)}'>`;
+            html += `&nbsp;${game.i18n.localize("MGT2.Vehicle.Feature." + feature)} `;
             if (key.owner) {
                 if (!required) {
-                    html += `&nbsp;<i class="fas fa-xmark" data-feature-id="${trait}" data-action="removeFeature"> </i>`;
+                    html += `&nbsp;<i class="fas fa-xmark" data-feature-id="${feature}" data-action="removeFeature"> </i>`;
                 } else {
                     html + `&nbsp;`;
                 }
@@ -2308,22 +2308,37 @@ Handlebars.registerHelper('showVehicleFeatures', function(key, traits) {
     return html;
 });
 
-Handlebars.registerHelper('showVehicleTraits', function(key, traits) {
-    // 'traits' are comma separated list of vehicle traits.
-    console.log("showVehicleTraits: " + traits);
-    if (!traits || traits==="") {
+Handlebars.registerHelper('showVehicleTraits', function(key, features) {
+    // Note: We really do take the list of features, since the traits are calculated from that.
+    if (!features || features==="") {
         return "";
     }
+    const vehicle = key?.actor?.system?.vehicle;
+    const type = vehicle.type;
+
     let html = "";
-    let list = traits.split(",");
+    let list = features.split(",");
+    const traits = CONFIG.MGT2.VEHICLES.TYPE[type].traits;
     for (let i in list) {
         if (list[i].length > 0) {
-            let trait = list[i].trim();
+            let feature = list[i].trim();
 
-            html += `<span class='pill trait-pill' title='${game.i18n.localize("MGT2.Vehicle.Trait."+trait)}'>`;
-            html += `&nbsp;${game.i18n.localize("MGT2.Vehicle.Trait." + trait)} `;
-            html += "</span>";
+            if (!CONFIG.MGT2.VEHICLES.TYPE[type]?.allowedFeatures?.includes(feature)) {
+                continue;
+            }
+
+            if (CONFIG.MGT2.VEHICLES.FEATURES[feature]?.traits) {
+                for (let t of CONFIG.MGT2.VEHICLES.FEATURES[feature].traits) {
+                    if (!traits.includes(t)) {
+                        traits.push(t);
+                    }
+                }
+            }
         }
+    }
+
+    for (let t of traits) {
+        html += `<span class='pill feature-pill'>${game.i18n.localize("MGT2.Vehicle.Trait."+t)}</span>`;
     }
 
     return html;
@@ -2724,11 +2739,12 @@ Handlebars.registerHelper("weaponMountBlock", function(mount) {
             const actors = MgT2eActorV2.getCrewForMount(vehicle, mountItem);
             if (actors && actors.length > 0) {
                 for (const a of actors) {
+                    if (!a.actor) continue;
                     html += `<div data-action="attack" data-item-id="${weaponItem.id}"
                                   data-dm="${a.action.dm}"
-                                  data-mount-id="${mountItem.id}" data-actor-id="${a.actor._id}"
+                                  data-mount-id="${mountItem.id}" data-actor-id="${a.actor?._id}"
                                   data-role-id="${a.role.id}" data-action-id="${a.actionId}"
-                                  class="weapon-attack-role"><img src="${a.actor.img}"/>${a.action.title}<br/>${a.actor.name}</div>`;
+                                  class="weapon-attack-role"><img src="${a.actor?.img}"/>${a.action.title}<br/>${a.actor?.name}</div>`;
                 }
             } else {
                 html += `<br/><span class="action" data-action="attack" data-item-id="${weaponItem.id}" data-mount-id="${mountItem.id}">${game.i18n.localize("MGT2.TravellerSheet.Attack")}</span>`;

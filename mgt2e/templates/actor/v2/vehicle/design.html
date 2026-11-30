@@ -34,7 +34,12 @@
                 {{selectOptions SELECT_FEATURES}}
             </select>
             <div class="pill-container">
-                {{{showVehicleFeatures . system.vehicle.features}}}
+                {{{showVehicleFeatures . system.vehicle.features }}}
+            </div>
+
+            <label>{{localize 'MGT2.Vehicle.TraitsTitle'}}</label>
+            <div class="pill-container">
+                {{{showVehicleTraits . system.vehicle.features }}}
             </div>
 
             <div class="shadow grid grid-3col">

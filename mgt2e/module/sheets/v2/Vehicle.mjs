@@ -329,6 +329,9 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
                 }
             }
         }
+        context.TRAITS = {};
+
+
         context.SELECT_TECHLEVEL = {};
         for (let tl=0; tl < 20; tl++) {
             context.SELECT_TECHLEVEL[tl] = tl;
