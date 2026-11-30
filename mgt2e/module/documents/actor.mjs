@@ -850,7 +850,7 @@ export class MgT2Actor extends Actor {
               try {
                   const yes = await foundry.applications.api.DialogV2.confirm({
                       window: {
-                          title: game.i18n.format("MGT2.Dialog.ApplyDamage", {name: actorName})
+                          title: game.i18n.format("MGT2.Dialog.ApplyDamage.Title", {name: actorName})
                       },
                       content,
                       modal: true
@@ -1183,7 +1183,7 @@ export class MgT2Actor extends Actor {
 
   applyDamageToSpacecraft(damage, options) {
       if (hasTrait(options.traits, "stun")) {
-          ui.notifications.info(game.i18n.format("MGT.Info.DamageMsg.SpacecraftNoStun"));
+          ui.notifications.info(game.i18n.format("MGT2.Info.DamageMsg.SpacecraftNoStun"));
           return;
       }
       let armour = parseInt(this.system.spacecraft.armour);
@@ -1227,7 +1227,7 @@ export class MgT2Actor extends Actor {
 
   applyDamageToVehicle(damage, options) {
       if (hasTrait(options.traits, "stun")) {
-          ui.notifications.info(game.i18n.format("MGT.Info.DamageMsg.VehicleNoStun"));
+          ui.notifications.info(game.i18n.format("MGT2.Info.DamageMsg.VehicleNoStun"));
           return;
       }
 

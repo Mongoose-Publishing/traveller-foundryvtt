@@ -83,7 +83,7 @@ export class MgT2DamageDialog extends Application {
             this.woundsEffect = game.i18n.localize("MGT2.DamageWound.StunEffect");
         } else if (this.actualDamage < parseInt(totalEND / 2)) {
             this.wounds = game.i18n.localize("MGT2.DamageWound.Minor");
-            this.woundsEffect = game.i18n.localize("MGT2DamageWound.MinorEffect");
+            this.woundsEffect = game.i18n.localize("MGT2.DamageWound.MinorEffect");
         } else if (this.actualDamage <= totalEND) {
             this.wounds = game.i18n.localize("MGT2.DamageWound.Major");
             this.woundsEffect = game.i18n.localize("MGT2.DamageWound.MajorEffect");

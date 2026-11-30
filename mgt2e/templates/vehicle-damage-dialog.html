@@ -8,32 +8,32 @@
 
     <div class="shadow grid grid-4col">
         <div class="resource flex-group-center">
-            <label for="facing" class="resource-label">FACING</label>
+            <label for="facing" class="resource-label">{{localize 'MGT2.Vehicle.FACING'}}</label>
             <select class="face-selector">
                 {{selectOptions FACES selected=facing}}
             </select>
             <input class="baseDamage" type="text" name="damage" value="{{damage}}" data-dtype="Number"/>
         </div>
         <div class="resource flex-group-center">
-            <label for="armour" class="resource-label">ARMOUR</label>
+            <label for="armour" class="resource-label">{{localize 'MGT2.DamageDialog.Armour'}}</label>
             <input type="text" class="armour" name="armour" value="{{armour}}" data-dtype="Number"/>
         </div>
         <div class="resource flex-group-center">
-            <label for="damage" class="resource-label">DAMAGE</label>
+            <label for="damage" class="resource-label">{{localize 'MGT2.DamageDialog.Damage'}}</label>
             <input class="baseDamage" type="text" name="damage" value="{{damage}}" data-dtype="Number"/>
         </div>
         <div class="resource flex-group-center">
-            <label for="ap" class="resource-label">AP</label>
+            <label for="ap" class="resource-label">{{localize 'MGT2.DamageDialog.AP'}}</label>
             <input class="baseAP" type="text" name="ap" value="{{ap}}" data-dtype="Number"/>
         </div>
         <div class="resource flex-group-center">
-            <label for="actualDamage" class="resource-label">ACTUAL</label>
+            <label for="actualDamage" class="resource-label">{{localize 'MGT2.DamageDialog.ActualLabel'}}</label>
             <input class="actualDamage" type="text" name="actualDamage" value="{{actualDamage}}" data-dtype="Number"/>
         </div>
     </div>
 
     <p>
-        HITS {{hits}} / {{maxHits}}
+        {{localize 'MGT2.DamageDialog.Hits'}} {{hits}} / {{maxHits}}
     </p>
     <div class="grid grid-10col damageTrack">
         {{#each damageTrack as | style |}}
@@ -42,7 +42,7 @@
     </div>
 
     <footer class="sheet-footer flexrow">
-        <button type="submit" name="submit" class="damageDone">Done</button>
+        <button type="submit" name="submit" class="damageDone">{{localize 'MGT2.DamageDialog.Done'}}</button>
     </footer>
 
 </form>

@@ -10,7 +10,7 @@
     </div>
 
     <div class="shadow">
-        <h3>Current Criticals</h3>
+        <h3>{{localize 'MGT2.Spacecraft.CurrentCriticals'}}</h3>
 
         <div class="grid grid-3col">
             {{#each shipCriticals as | sev loc |}}
@@ -23,13 +23,13 @@
             {{/each}}
         </div>
 
-        <h3>Ship Damage</h3>
+        <h3>{{localize 'MGT2.Spacecraft.ShipDamage'}}</h3>
 
         <div class="grid grid-4col">
-            <div>Damage</div>
-            <div>Severity</div>
+            <div>{{localize 'MGT2.TravellerSheet.Damage'}}</div>
+            <div>{{localize 'MGT2.Spacecraft.Severity'}}</div>
             <div>DM</div>
-            <div>Action</div>
+            <div>{{localize 'MGT2.Spacecraft.Action'}}</div>
             {{#each shipDamage as | effect id |}}
                 <div class="row_{{id}}">
                     <span class="currentCrit {{criticalClass effect.severity}}">
@@ -40,7 +40,7 @@
                 <div class="row_{{id}}">{{effect.severity}}</div>
                 <div class="dm_{{id}} row_{{id}}">{{effect.dm}}</div>
 
-                <div class="repair rollable row_{{id}}" data-id="{{id}}"><i class="fas fa-dice"></i> Repair</div>
+                <div class="repair rollable row_{{id}}" data-id="{{id}}"><i class="fas fa-dice"></i> {{localize 'MGT2.Spacecraft.Repair'}}</div>
             {{/each}}
         </div>
     </div>

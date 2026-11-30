@@ -38,7 +38,7 @@
             {{#if victims}}
                 <ul>
                     {{#each victims as |victim|}}
-                        <li><span class="actor-uuid-link" data-actor-id="{{victim.actor.uuid}}">{{victim.actor.name}}</span> takes {{victim.damage}} hits</li>
+                        <li><span class="actor-uuid-link" data-actor-id="{{victim.actor.uuid}}">{{localize 'MGT2.Spacecraft.CriticalVictim' name=victim.actor.name damage=victim.damage}}</span></li>
                     {{/each}}
                 </ul>
             {{/if}}
