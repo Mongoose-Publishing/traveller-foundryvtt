@@ -2308,37 +2308,21 @@ Handlebars.registerHelper('showVehicleFeatures', function(key, features) {
     return html;
 });
 
-Handlebars.registerHelper('showVehicleTraits', function(key, features) {
+Handlebars.registerHelper('showVehicleTraits', function(key, format) {
     // Note: We really do take the list of features, since the traits are calculated from that.
-    if (!features || features==="") {
-        return "";
-    }
     const vehicle = key?.actor?.system?.vehicle;
-    const type = vehicle.type;
 
     let html = "";
-    let list = features.split(",");
-    const traits = CONFIG.MGT2.VEHICLES.TYPE[type].traits;
-    for (let i in list) {
-        if (list[i].length > 0) {
-            let feature = list[i].trim();
 
-            if (!CONFIG.MGT2.VEHICLES.TYPE[type]?.allowedFeatures?.includes(feature)) {
-                continue;
-            }
-
-            if (CONFIG.MGT2.VEHICLES.FEATURES[feature]?.traits) {
-                for (let t of CONFIG.MGT2.VEHICLES.FEATURES[feature].traits) {
-                    if (!traits.includes(t)) {
-                        traits.push(t);
-                    }
-                }
+    const traits = vehicle.traits.split(",");
+    for (let t of traits) {
+        if (t) {
+            if (format === "text") {
+                html += game.i18n.localize("MGT2.Vehicle.Trait." + t) + " ";
+            } else {
+                html += `<span class='pill feature-pill'>${game.i18n.localize("MGT2.Vehicle.Trait." + t)}</span>`;
             }
         }
-    }
-
-    for (let t of traits) {
-        html += `<span class='pill feature-pill'>${game.i18n.localize("MGT2.Vehicle.Trait."+t)}</span>`;
     }
 
     return html;

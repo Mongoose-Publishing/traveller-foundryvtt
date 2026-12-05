@@ -39,7 +39,7 @@
 
             <label>{{localize 'MGT2.Vehicle.TraitsTitle'}}</label>
             <div class="pill-container">
-                {{{showVehicleTraits . system.vehicle.features }}}
+                {{{showVehicleTraits . }}}
             </div>
 
             <div class="shadow grid grid-3col">
@@ -106,6 +106,10 @@
                     {{selectOptions SELECT_FUEL_CAPACITY selected=system.vehicle.customisation.fuelCapacity}}
                 </select>
             {{/if}}
+
+            <label>{{localize 'MGT2.Vehicle.AvailableSpaces'}}</label>
+            <span>{{system.vehicle.availableSpaces}}</span>
+
         </div>
 
 

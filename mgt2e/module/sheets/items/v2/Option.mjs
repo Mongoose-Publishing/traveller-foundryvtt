@@ -299,16 +299,19 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
             let vehicleMultiplier = 1;
             if (this.document.parent && this.document.parent.type === "vehicle") {
                 vehicleSpaces = parseInt(this.document.parent.system.vehicle.spaces) || 0;
+                const protection = this.document.system.option.armour.value;
+                const spaces = Math.ceil((protection * vehicleSpaces) * this.document.system.option.armour.vehicleSpacesPerPoint / 100.0);
+                if (spaces !== this.document.system.option.spaces) {
+                    this.document.system.option.spaces = spaces;
+                    this.document.update({"system.option.spaces": spaces});
+                }
+            } else {
+                const spaces = 0;
+                if (spaces !== this.document.system.option.spaces) {
+                    this.document.system.option.spaces = spaces;
+                    this.document.safeUpdate({"system.option.spaces": spaces});
+                }
             }
-
-            const protection = this.document.system.option.armour.value;
-            const spaces = Math.ceil((protection * vehicleSpaces) * this.document.system.option.armour.vehicleSpacesPerPoint / 100.0);
-            console.log("Armour spaces: " + spaces);
-            if (spaces !== this.document.system.option.spaces) {
-                this.document.system.option.spaces = spaces;
-                this.document.update({"system.option.spaces": spaces});
-            }
-
         }
     }
 

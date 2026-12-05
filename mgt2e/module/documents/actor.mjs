@@ -253,7 +253,6 @@ export class MgT2Actor extends Actor {
     // Pre-effects
     _prepareVehicleBaseData(actorData) {
         console.log("_prepareVehicleBaseData:");
-        console.log(actorData.system.vehicle.speedBand);
 
         const s = Math.ceil(Math.max(1, parseInt(actorData.system.hits.value) / 10));
         actorData.system.structure.value = s;
@@ -278,6 +277,9 @@ export class MgT2Actor extends Actor {
             HITS.max = 10;
             HITS.value = HITS.max - HITS.damage;
         }
+        actorData.system.vehicle.cost = typeData.cost * spaces;
+        actorData.system.vehicle.availableSpaces = spaces;
+        let costModifier = 0;
 
         // Performance
         let speedBand = 0;
@@ -291,16 +293,46 @@ export class MgT2Actor extends Actor {
             }
         }
         if (actorData.system.vehicle?.customisation?.speedModifications) {
-            speedBand += parseInt(actorData.system.vehicle?.customisation?.speedModifications)||0;
+            const mod = parseInt(actorData.system.vehicle?.customisation?.speedModifications)||0;
+            speedBand += mod;
+            if (mod > 0) {
+                costModifier += mod * 100;
+            } else if (mod < 0) {
+                costModifier -= mod * 10;
+            }
+        }
+        // Fuel Efficiency
+        if (actorData.system.vehicle?.customisation?.fuelEfficiency) {
+            const mod = parseInt(actorData.system.vehicle?.customisation?.fuelEfficiency)||0;
+            if (mod > 0) {
+                costModifier += mod * 25;
+                range *= (1 + 0.5 * mod);
+            } else if (mod < 0) {
+                costModifier -= mod * 10;
+                range *= (1 + 0.25 * mod);
+            }
+        }
+        // Fuel Capacity
+        if (actorData.system.vehicle?.customisation?.fuelCapacity) {
+            const mod = parseInt(actorData.system.vehicle?.customisation?.fuelCapacity)||0;
+            if (mod > 0) {
+                range *= (1 + 0.25 * mod);
+                actorData.system.vehicle.availableSpaces *= (1 - 0.1 * mod);
+                actorData.system.vehicle.availableSpaces = Math.ceil(actorData.system.vehicle.availableSpaces);
+            } else if (mod < 0) {
+                range *= (1 + 0.25 * mod);
+                actorData.system.vehicle.availableSpaces *= (1 + 0.1 * mod);
+                actorData.system.vehicle.availableSpaces = Math.floor(actorData.system.vehicle.availableSpaces);
+            }
         }
 
         actorData.system.vehicle.speedBand = speedBand;
         actorData.system.vehicle.fuelRange.max = range;
 
-        actorData.system.vehicle.traits = "";
+        let traits = "";
         if (typeData.traits && typeData.traits.length > 0) {
             for (let trait of typeData.traits) {
-                actorData.system.vehicle.traits += ","+trait;
+                traits += "," + trait;
             }
         }
         for (let feature of actorData.system.vehicle.features.split(",")) {
@@ -310,11 +342,33 @@ export class MgT2Actor extends Actor {
             const fData = CONFIG.MGT2.VEHICLES.FEATURES[feature];
             if (fData.traits && fData.traits.length > 0) {
                 for (let trait of fData.traits) {
-                    actorData.system.vehicle.traits += "," + trait;
+                    if (traits.indexOf(trait) === -1) {
+                        traits += ","+trait;
+                    }
                 }
             }
+            if (fData.speed) {
+                actorData.system.vehicle.speedBand += parseInt(fData.speed) || 0;
+            }
+            if (fData.agility) {
+                actorData.system.vehicle.agility += parseInt(fData.agility) || 0;
+            }
+            if (fData.range) {
+                actorData.system.vehicle.fuelRange.max *= parseFloat(fData.range);
+            }
+            if (fData.cost) {
+                costModifier += fData.cost;
+            }
+            if (fData.shipping) {
+                actorData.system.vehicle.shipping *= parseFloat(fData.shipping);
+            }
         }
-        actorData.system.vehicle.traits = actorData.system.vehicle.traits.replaceAll(/^,/g, "");
+        if (costModifier) {
+            costModifier = Math.round(costModifier * actorData.system.vehicle.cost / 100);
+            actorData.system.vehicle.cost += costModifier;
+        }
+        actorData.system.vehicle.speedBand = Math.max(0, actorData.system.vehicle.speedBand);
+        actorData.system.vehicle.traits = traits.replaceAll(/^,/g, "");
     }
 
     // Prepare derived data for vehicles.

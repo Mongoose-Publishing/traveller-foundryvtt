@@ -275,3 +275,7 @@ select.attacker-select {
 .target-select-long {
   color: #606060;
 }
+
+.mgt2e .effects-list-simple .effect {
+  background-color: var(--mongoose-blue);
+}

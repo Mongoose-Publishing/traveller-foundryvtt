@@ -640,6 +640,16 @@ MGT2.VEHICLES = {
             ]
         }
     },
+    AUXILIARY_DRIVES: {
+        "aquatic": { type: "watercraft", speed: -1, agility: -1, range: 10, spaces: 5, cost: 1500 },
+        "grav": { type: "gravVehicle", speed: -1, agility: -1, range: 50, spaces: 25, cost: 20000 },
+        "ground": { type: "groundVehicle", agility: 0, range: 50, spaces: 5, cost: 3000 },
+        "leg": { type: "walker", speed: -1, agility: -1, range: 50, spaces: 10, cost: 20000 },
+        "lifters": { type: "gravVehicle", speed: -5, agility: -3, range: 10, spaces: 10, cost: 5000 },
+        "rail": { type: "groundVehicle", agility: -2, range: 100, spaces: 5, cost: 400 },
+        "submarine": { type: "submersible", speed: -1, agility: -1, range: 50, spaces: 10, cost: 3000 },
+        "track": { type: "groundVehicle", speed: -2, agility: -1, range: 50, spaces: 10, cost: 1000 }
+    },
     FEATURES: {
         "aerodyne": { tl: 7, conflicts: [ "foldingWings", "ornithopter" ], speed: +1, shipping: 0.5, cost: +30 },
         "AFV": { tl: 5, conflict: [ "hydrofoil", "openTopped" ], traits: [ "AFV", "offRoader" ],
