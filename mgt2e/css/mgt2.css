@@ -852,6 +852,14 @@ span.skill-roll {
   margin-right: 4px;
 }
 
+.doubleSix {
+  color: green;
+}
+
+.doubleOne {
+  color: red;
+}
+
 div.skill-description {
   font-style: italic;
   font-size: 12pt;
