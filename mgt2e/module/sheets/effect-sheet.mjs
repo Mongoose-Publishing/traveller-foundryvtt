@@ -204,6 +204,9 @@ export class MgT2EffectSheet extends foundry.applications.sheets.ActiveEffectCon
             context.targets["system.vehicle.core.navigationDM"] = game.i18n.localize("MGT2.Vehicle.Effect.NavigationDM");
             context.targets["system.vehicle.core.sensorsDM"] = game.i18n.localize("MGT2.Vehicle.Effect.SensorsDM");
             context.targets["system.vehicle.core.sensorsRange"] = game.i18n.localize("MGT2.Vehicle.Effect.SensorsRange");
+            context.targets["system.vehicle.core.commsRange"] = game.i18n.localize("MGT2.Vehicle.Effect.CommsRange");
+            context.targets["system.vehicle.core.stealthDM"] = game.i18n.localize("MGT2.Vehicle.Effect.StealthDM");
+            context.targets["system.vehicle.core.camouflageDM"] = game.i18n.localize("MGT2.Vehicle.Effect.CamouflageDM");
             context.targets["system.vehicle.speedBand"] = game.i18n.localize("MGT2.Vehicle.Effect.Speed");
             context.targets["system.vehicle.fuelRange.max"] = game.i18n.localize("MGT2.Vehicle.Effect.Fuel");
             context.targets["system.hits.hull"] = game.i18n.localize("MGT2.Vehicle.Effect.Hull");

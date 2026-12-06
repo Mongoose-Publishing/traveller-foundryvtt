@@ -834,6 +834,7 @@ MGT2.VEHICLES = {
     },
     OPTIONS: {
         "general": {},
+        "core": {},
         "control": {},
         "autopilot": {},
         "comms": {},

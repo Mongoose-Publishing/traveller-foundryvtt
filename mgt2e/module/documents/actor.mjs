@@ -258,7 +258,10 @@ export class MgT2Actor extends Actor {
         actorData.system.vehicle.core.autopilotSkill = -3;
         actorData.system.vehicle.core.navigationDM = 0;
         actorData.system.vehicle.core.sensorsDM = 0;
-        actorData.system.vehicle.core.sensorRange = 0;
+        actorData.system.vehicle.core.sensorsRange = 0;
+        actorData.system.vehicle.core.commsRange = 0;
+        actorData.system.vehicle.core.stealthDM = 0;
+        actorData.system.vehicle.core.camouflageDM = 0;
 
         const s = Math.ceil(Math.max(1, parseInt(actorData.system.hits.value) / 10));
         actorData.system.structure.value = s;

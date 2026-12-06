@@ -415,27 +415,53 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
             context.sizeLabel = "small";
         }
 
+        const core = this.document.system.vehicle.core;
         context.CONTROL_SYSTEMS = "-";
         context.AUTOPILOT = "-";
+        if (core.autopilotSkill >= 0) {
+            context.AUTOPILOT = game.i18n.format("MGT2.Vehicle.Core.AutopilotValue", {
+                dm: parseInt(core.autopilotSkill)||0
+            });
+        }
         context.COMMUNICATIONS = "-";
+        if (core.commsRange > 0) {
+            context.COMMUNICATIONS = game.i18n.format("MGT2.Vehicle.Core.CommunicationsValue", {
+                range: parseInt(core.commsRange)||0
+            });
+        }
         context.NAVIGATION = "-";
+        if (core.navigationDM > 0) {
+            context.NAVIGATION = game.i18n.format("MGT2.Vehicle.Core.NavigationValue", {
+                dm: parseInt(core.navigationDM)||0
+            });
+        }
         context.SENSORS = "-";
+        if (core.sensorsRange > 0) {
+            context.SENSORS = game.i18n.format("MGT2.Vehicle.Core.SensorsValue", {
+                dm: parseInt(core.sensorsDM)||0,
+                range: parseInt(core.sensorsRange)||0
+            });
+        }
         context.CAMOUFLAGE = "-";
-        for (let item of this.document.items) {
-            console.log(item.name + " - " + item.type);
+        if (core.camouflageDM > 0) {
+            context.CAMOUFLAGE = game.i18n.format("MGT2.Vehicle.Core.CamouflageDM", {
+                dm: parseInt(core.camouflageDM)||0
+            })
+        }
+
+        for (const item of this.document.items) {
             if (item.type === "option" && item.system.option?.model === "vehicle") {
-                let option = item.system.option;
-                if (option.type === "control") {
-                    context.CONTROL_SYSTEMS = item.name;
-                } else if (option.type === "autopilot") {
-                    context.AUTOPILOT = item.name;
-                } else if (option.type === "comms") {
-                    context.COMMUNICATIONS = item.name;
+                const option = item.system.option;
+                if (option.type === "comms") {
+                    context.COMMUNICATIONS += ", " + item.name;
                 } else if (option.type === "sensors") {
-                    context.SENSORS = item.name;
+                    context.SENSORS += ", " + item.name;
+                } else if (option.type === "camouflage") {
+                    context.CAMOUFLAGE += ", " + item.name;
                 }
             }
         }
+
 
         let spaceRemaining = spaces;
 
