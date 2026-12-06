@@ -415,6 +415,28 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
             context.sizeLabel = "small";
         }
 
+        context.CONTROL_SYSTEMS = "-";
+        context.AUTOPILOT = "-";
+        context.COMMUNICATIONS = "-";
+        context.NAVIGATION = "-";
+        context.SENSORS = "-";
+        context.CAMOUFLAGE = "-";
+        for (let item of this.document.items) {
+            console.log(item.name + " - " + item.type);
+            if (item.type === "option" && item.system.option?.model === "vehicle") {
+                let option = item.system.option;
+                if (option.type === "control") {
+                    context.CONTROL_SYSTEMS = item.name;
+                } else if (option.type === "autopilot") {
+                    context.AUTOPILOT = item.name;
+                } else if (option.type === "comms") {
+                    context.COMMUNICATIONS = item.name;
+                } else if (option.type === "sensors") {
+                    context.SENSORS = item.name;
+                }
+            }
+        }
+
         let spaceRemaining = spaces;
 
         // Combat

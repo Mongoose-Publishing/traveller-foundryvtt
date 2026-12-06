@@ -200,7 +200,7 @@ export class MgT2EffectSheet extends foundry.applications.sheets.ActiveEffectCon
             context.targets = {"": "-"};
             context.targets["system.vehicle.agility"] = game.i18n.localize("MGT2.Vehicle.Effect.Agility");
             context.targets["system.vehicle.comfort"] = game.i18n.localize("MGT2.Vehicle.Effect.Comfort");
-            context.targets["system.vehicle.core.autopilotDM"] = game.i18n.localize("MGT2.Vehicle.Effect.Autopilot");
+            context.targets["system.vehicle.core.autopilotSkill"] = game.i18n.localize("MGT2.Vehicle.Effect.Autopilot");
             context.targets["system.vehicle.core.navigationDM"] = game.i18n.localize("MGT2.Vehicle.Effect.NavigationDM");
             context.targets["system.vehicle.core.sensorsDM"] = game.i18n.localize("MGT2.Vehicle.Effect.SensorsDM");
             context.targets["system.vehicle.core.sensorsRange"] = game.i18n.localize("MGT2.Vehicle.Effect.SensorsRange");
