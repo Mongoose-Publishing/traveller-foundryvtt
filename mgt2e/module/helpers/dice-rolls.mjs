@@ -434,11 +434,31 @@ export async function rollAttack(actor, weapon, attackOptions) {
         let minimumTotal = (await new Roll(minDice, actor?actor.getRollData():null).evaluate()).total;
 
         let effect = 0, attackTotal = 0, attackDiceTotal = 0;
+        let attackRollText = "";
+        let isDoubleOne = false;
+        let isDoubleSix = false;
         if (actor) {
             const attackRoll = await new Roll(dice, actor ? actor.getRollData() : null).evaluate();
             if (!roll) {
                 roll = attackRoll;
             }
+            isDoubleSix = true;
+            isDoubleOne = true;
+            attackRoll.dice.forEach((d) => {
+                d.results.forEach((r) => {
+                    if (r.active) {
+                        attackRollText += `${r.result} `;
+                        if (r.result !== 6) {
+                            isDoubleSix = false;
+                        }
+                        if (r.result !== 1) {
+                            isDoubleOne = false;
+                        }
+                    } else {
+                        attackRollText += `(${r.result}) `;
+                    }
+                });
+            });
             attackTotal = attackRoll.total;
             attackDiceTotal = attackRoll.dice.reduce((total, die) => total + die.total, 0);
             effect = attackTotal - 8;
@@ -479,7 +499,6 @@ export async function rollAttack(actor, weapon, attackOptions) {
         if (hasTrait(traits, "ap")) {
             ap += getTraitValue(traits, "ap");
         }
-        console.log(attackOptions);
         if (attackOptions.traits && hasTrait(attackOptions.traits, "ap")) {
             ap += getTraitValue(attackOptions.traits, "ap");
         }
@@ -571,7 +590,8 @@ export async function rollAttack(actor, weapon, attackOptions) {
 
             if (actor) {
                 content += `<b>${game.i18n.localize("MGT2.AttackRoll")}:</b> ${dice}<br/>`
-                content += `<span class="skill-roll inline-roll inline-result"><i class="fas fa-dice"> </i> ${attackTotal}</span> <span class="${effectClass}">${effectText}</span><br/>`;
+                content += `<span class="skill-roll inline-roll inline-result" title="${attackRollText}">`;
+                content += `<i class="fas fa-dice ${isDoubleOne?'doubleOne':''} ${isDoubleSix?'doubleSix':''}"> </i> ${attackTotal}</span> <span class="${effectClass}">${effectText}</span><br/>`;
                 if (attackOptions.showBreakdown) {
                     const modifierTotal = attackTotal - attackDiceTotal;
                     const modifierSign = modifierTotal >= 0 ? "+" : "-";

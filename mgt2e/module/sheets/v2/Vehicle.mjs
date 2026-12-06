@@ -158,7 +158,7 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
             console.log(`Unknown vehicle type [${vehicleType}]`);
             return;
         }
-        let traits = this.document.system.vehicle.traits;
+        let traits = "";//this.document.system.vehicle.traits;
         for (let t of typeConfig.traits) {
             if (traits.indexOf(t) === -1) {
                 traits = traits + "," + t;
@@ -169,7 +169,7 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
         }
 
         const spaces = parseInt(this.document.system.vehicle.spaces) || 0;
-         const shipping = parseInt(Math.ceil(typeConfig.shipping * spaces));
+        const shipping = parseInt(Math.ceil(typeConfig.shipping * spaces));
         if (shipping !== parseInt(this.document.system.vehicle.shipping)) {
             await this.document.update({"system.vehicle.shipping": shipping});
         }
@@ -244,6 +244,13 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
         const speedBand = Object.keys(CONFIG.MGT2.VEHICLES.SPEED).find(s => CONFIG.MGT2.VEHICLES.SPEED[s].band == VEHICLE.speedBand);
         context.VEHICLE_SPEED = game.i18n.localize("MGT2.Vehicle.SpeedBand." + speedBand);
         context.VEHICLE_SKILL = MGT2.getFqnSkillLabel(VEHICLE.skill);
+
+        context.cost = this.document.system.vehicle.cost;
+        if (context.cost > 2000000) {
+            context.cost = game.i18n.format("MGT2.MCr", { "cost": context.cost / 1000000 });
+        } else {
+            context.cost = game.i18n.format("MGT2.Cr", { "cost": context.cost });
+        }
 
         // List Items
         await this._prepareItems(context);
@@ -329,6 +336,9 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
                 }
             }
         }
+        context.TRAITS = {};
+
+
         context.SELECT_TECHLEVEL = {};
         for (let tl=0; tl < 20; tl++) {
             context.SELECT_TECHLEVEL[tl] = tl;
@@ -366,10 +376,11 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
         context.SELECT_EFFICIENCY = null;
         if (TL >= 3) {
             context.SELECT_EFFICIENCY = { };
-            let max = Math.min(3,TL - 2);
+            let max = Math.min(3, TL - 2);
             for (let i=-max; i <= max; i++) {
                 let v = (i<0)?i:"+"+i;
-                context.SELECT_EFFICIENCY[v] = game.i18n.localize("MGT2.Vehicle.FuelEfficiency"+v);
+                let idx = ((i>=0)?"+":"") + i;
+                context.SELECT_EFFICIENCY[idx] = game.i18n.localize("MGT2.Vehicle.FuelEfficiency"+v);
             }
         } else {
             this.document.system.vehicle.fuelEfficiency = 0;
@@ -379,7 +390,8 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
             context.SELECT_FUEL_CAPACITY = { };
             for (let i=-2; i <= 10; i++) {
                 let v = (i<0)?(i*25):"+"+(i*25);
-                context.SELECT_FUEL_CAPACITY[v] = game.i18n.format("MGT2.Vehicle.FuelCapacity.Label",
+                let idx = ((i>=0)?"+":"") + i;
+                context.SELECT_FUEL_CAPACITY[idx] = game.i18n.format("MGT2.Vehicle.FuelCapacity.Label",
                     { capacity: v });
             }
         } else {

@@ -7,10 +7,11 @@
             <div class="vehicle-type">
                 {{localize (concat "MGT2.Vehicle.Size." VEHICLE_SIZE)}}
                 {{localize (concat "MGT2.Vehicle.Type." system.vehicle.type)}}
+                {{cost}}
             </div>
             <!-- Traits -->
             <div class="vehicle-traits">
-                {{{showVehicleTraits . system.vehicle.traits}}}
+                {{{showVehicleTraits . "text"}}}
             </div>
 
             <hr style="clear: right"/>

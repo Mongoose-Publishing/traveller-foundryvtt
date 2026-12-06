@@ -198,12 +198,15 @@ export class MgT2EffectSheet extends foundry.applications.sheets.ActiveEffectCon
             }
         } else if (context.effectType?.targets === "vehicle") {
             context.targets = {"": "-"};
-            context.targets["system.vehicle.agility"] = "Agility";
-            context.targets["system.vehicle.comfort"] = "Comfort";
-            context.targets["system.vehihile.core.autopilotDM"] = "Auto Pilot";
-            context.targets["system.vehicle.speedBand"] = "Speed";
-            context.targets["system.vehicle.fuelRange.max"] = "Fuel Range"
-            context.targets["system.hits.hull"] = "Hull";
+            context.targets["system.vehicle.agility"] = game.i18n.localize("MGT2.Vehicle.Effect.Agility");
+            context.targets["system.vehicle.comfort"] = game.i18n.localize("MGT2.Vehicle.Effect.Comfort");
+            context.targets["system.vehicle.core.autopilotDM"] = game.i18n.localize("MGT2.Vehicle.Effect.Autopilot");
+            context.targets["system.vehicle.core.navigationDM"] = game.i18n.localize("MGT2.Vehicle.Effect.NavigationDM");
+            context.targets["system.vehicle.core.sensorsDM"] = game.i18n.localize("MGT2.Vehicle.Effect.SensorsDM");
+            context.targets["system.vehicle.core.sensorsRange"] = game.i18n.localize("MGT2.Vehicle.Effect.SensorsRange");
+            context.targets["system.vehicle.speedBand"] = game.i18n.localize("MGT2.Vehicle.Effect.Speed");
+            context.targets["system.vehicle.fuelRange.max"] = game.i18n.localize("MGT2.Vehicle.Effect.Fuel");
+            context.targets["system.hits.hull"] = game.i18n.localize("MGT2.Vehicle.Effect.Hull");
         } else {
             context.targets = { "": "-" };
             context.targets["system.modifiers.encumbrance.multiplierBonus"] = game.i18n.localize("MGT2.Modifiers.CarryMultiplier") || "Carry Multiplier";

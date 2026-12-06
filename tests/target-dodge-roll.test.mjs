@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 const formulas = [];
 globalThis.Roll = class {
- constructor(formula) { this.formula=formula; this.total=8; this.dice=[{total:8}]; formulas.push(formula); }
+ constructor(formula) { this.formula=formula; this.total=8; this.dice=[{total:8, results: [ {result: 4}, {result: 4}]}]; formulas.push(formula); }
  async evaluate() { return this; }
  toMessage() {}
 };
