@@ -686,7 +686,6 @@
   "MGT2.Vehicle.ComfortLevel.excellentComfort": "Excellent Comfort",
   "MGT2.Vehicle.ComfortLevel.luxuryComfort": "Luxury Comfort",
 
-
   "MGT2.TravellerSheet.SizeClass.small": "Small",
   "MGT2.TravellerSheet.SizeClass.medium": "Medium",
   "MGT2.TravellerSheet.SizeClass.large": "Large",
@@ -1975,5 +1974,81 @@
   "MGT2.Modifiers.Melee": "Melee DM",
   "MGT2.Modifiers.GunCombat": "Gun Combat DM",
   "MGT2.Modifiers.Armour": "Armour",
-  "MGT2.Modifiers.Initiative": "Initiative"
+  "MGT2.Modifiers.Initiative": "Initiative",
+
+  "MGT2.RollAction": "Roll Action",
+
+  "MGT2.TravellerSheet.DeleteItem": "Delete Item",
+  "MGT2.TravellerSheet.EditItem": "Edit Item",
+  "MGT2.TravellerSheet.bridgeType": "Bridge Type",
+
+  "TRAVELLER.EffectCreate": "Create Effect",
+  "TRAVELLER.EffectDelete": "Delete Effect",
+  "TRAVELLER.EffectEdit": "Edit Effect",
+  "TRAVELLER.EffectToggle": "Toggle Effect",
+
+  "MGT2.Spacecraft.ARMOURED": "ARMOURED",
+  "MGT2.Spacecraft.Action": "Action",
+  "MGT2.Spacecraft.AvailableWeapons": "Available Weapons",
+  "MGT2.Spacecraft.BridgeAndElectronics": "Bridge and Electronics",
+  "MGT2.Spacecraft.Criticals": "Criticals",
+  "MGT2.Spacecraft.CurrentCriticals": "Current Criticals",
+  "MGT2.Spacecraft.Deck": "Deck",
+  "MGT2.Spacecraft.DeleteDeck": "Delete Deck",
+  "MGT2.Spacecraft.LivingQuarters": "Living Quarters",
+  "MGT2.Spacecraft.Missiles": "MISSILES",
+  "MGT2.Spacecraft.Multiplier": "MULTIPLIER",
+  "MGT2.Spacecraft.OpenDeckPlan": "Open Deck Plan",
+  "MGT2.Spacecraft.Protection": "Protection",
+  "MGT2.Spacecraft.RadShielding": "Rad Shielding",
+  "MGT2.Spacecraft.RemoveShip": "Remove Ship",
+  "MGT2.Spacecraft.RemoveVehicle": "Remove Vehicle",
+  "MGT2.Spacecraft.Repair": "Repair",
+  "MGT2.Spacecraft.Severity": "Severity",
+  "MGT2.Spacecraft.ShipCore": "Ship Core",
+  "MGT2.Spacecraft.ShipDamage": "Ship Damage",
+  "MGT2.Spacecraft.SustainedDamage": "Sustained Damage",
+  "MGT2.Spacecraft.Systems": "Systems",
+  "MGT2.Spacecraft.Targets": "Targets",
+  "MGT2.Spacecraft.Type": "Type",
+
+  "MGT2.Vehicle.ActualDamage": "Actual Damage",
+  "MGT2.Vehicle.AddFeature": "Add Feature",
+  "MGT2.Vehicle.ArmourAssignment": "Armour Assignment",
+  "MGT2.Vehicle.AttackSide": "Attack side:",
+  "MGT2.Vehicle.CoreDesign": "Core Design",
+  "MGT2.Vehicle.Customisations": "Customisations",
+  "MGT2.Vehicle.DamageResult": "Damage Result",
+  "MGT2.Vehicle.Effect": "Effect",
+  "MGT2.Vehicle.FACING": "FACING",
+  "MGT2.Vehicle.Options": "Options",
+  "MGT2.Vehicle.Scale": "Scale",
+  "MGT2.Vehicle.Size": "Size",
+  "MGT2.Vehicle.TargetLabel": "Target:",
+
+  "MGT2.Spacecraft.AccurateShotSeverity": "Severity {severity} critical from accurate shot.",
+  "MGT2.Spacecraft.CriticalVictim": "{name} takes {damage} hits",
+  "MGT2.Spacecraft.InstalledSoftware": "Installed Software ({used} / {total})",
+  "MGT2.Spacecraft.PassagePrice": "Cr{price} / {passage}",
+  "MGT2.Spacecraft.ShipJDrive": " / J-{jdrive}",
+  "MGT2.Spacecraft.ShipMDrive": " / {mdrive}G",
+  "MGT2.Spacecraft.ShipTonnage": "{dtons}dt",
+
+  "MGT2.Base.Name": "Name",
+
+  "MGT2.Crew.AvailableRoles": "Available Crew Roles",
+  "MGT2.Crew.EditPosition": "Edit Crew Position",
+  "MGT2.Crew.EditRole": "Edit Crew Role",
+  "MGT2.Crew.MakeCrew": "Make crew",
+  "MGT2.Crew.MakePassenger": "Make passenger",
+  "MGT2.Crew.RemoveCrew": "Remove Crew",
+  "MGT2.Crew.Roles": "Roles",
+
+  "MGT2.DamageDialog.ActualLabel": "ACTUAL",
+  "MGT2.DamageDialog.Done": "Done",
+  "MGT2.DamageDialog.Hits": "HITS",
+
+  "MGT2.Vehicle.Core.ControlSystemsBasic": "Basic ({level})",
+
+  "Cancel": "Cancel"
 }

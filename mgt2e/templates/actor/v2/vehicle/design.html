@@ -1,7 +1,7 @@
 <section class="tab {{tab.cssClass}} scrollable" data-group="primary" data-tab="design">
     <div class="grid grid-3col">
         <div>
-            <h4>Core Design</h4>
+            <h4>{{localize 'MGT2.Vehicle.CoreDesign'}}</h4>
 
             <select class="field-value" name="system.vehicle.type">
                 {{selectOptions TYPE_SELECT selected=system.vehicle.type}}
@@ -30,7 +30,7 @@
             </div>
 
             <label>{{localize 'MGT2.Vehicle.FeaturesTitle'}}</label>
-            <select class="field-value" data-action="addFeature" data-label="Add Feature">
+            <select class="field-value" data-action="addFeature" data-label="{{localize 'MGT2.Vehicle.AddFeature'}}">
                 {{selectOptions SELECT_FEATURES}}
             </select>
             <div class="pill-container">
@@ -76,7 +76,7 @@
         </div>
 
         <div>
-            <h4>Customisations</h4>
+            <h4>{{localize 'MGT2.Vehicle.Customisations'}}</h4>
 
             <label>{{localize 'MGT2.Vehicle.PrimaryPower'}}</label>
             <select class="field-value" name="system.vehicle.customisation.primaryPower">
@@ -114,7 +114,7 @@
 
 
         <div>
-            <h4>Armour</h4>
+            <h4>{{localize 'MGT2.TravellerSheet.Armour'}}</h4>
 
             {{#if hasArmourItem}}
                 <div class="grid grid-3col">
@@ -139,45 +139,45 @@
             {{/if}}
 
 
-            <h4>Armour Assignment</h4>
+            <h4>{{localize 'MGT2.Vehicle.ArmourAssignment'}}</h4>
             <div class="grid grid-2col">
                 <div class="resource flex-group-center">
-                    <label class="field-label">Front</label>
+                    <label class="field-label">{{localize 'MGT2.Vehicle.Face.front'}}</label>
                     <input type="number"
                            name="system.vehicle.armour.front"
                            value="{{system.vehicle.armour.front}}"
                     />
                 </div>
                 <div class="resource flex-group-center">
-                    <label class="field-label">Aft</label>
+                    <label class="field-label">{{localize 'MGT2.Vehicle.Face.rear'}}</label>
                     <input type="number"
                            name="system.vehicle.armour.rear"
                            value="{{system.vehicle.armour.rear}}"
                     />
                 </div>
                 <div class="resource flex-group-center">
-                    <label class="field-label">Port</label>
+                    <label class="field-label">{{localize 'MGT2.Vehicle.Face.port'}}</label>
                     <input type="number"
                            name="system.vehicle.armour.port"
                            value="{{system.vehicle.armour.port}}"
                     />
                 </div>
                 <div class="resource flex-group-center">
-                    <label class="field-label">Starboard</label>
+                    <label class="field-label">{{localize 'MGT2.Vehicle.Face.starboard'}}</label>
                     <input type="number"
                            name="system.vehicle.armour.starboard"
                            value="{{system.vehicle.armour.starboard}}"
                     />
                 </div>
                 <div class="resource flex-group-center">
-                    <label class="field-label">Dorsal</label>
+                    <label class="field-label">{{localize 'MGT2.Vehicle.Face.top'}}</label>
                     <input type="number"
                            name="system.vehicle.armour.top"
                            value="{{system.vehicle.armour.top}}"
                     />
                 </div>
                 <div class="resource flex-group-center">
-                    <label class="field-label">Ventral</label>
+                    <label class="field-label">{{localize 'MGT2.Vehicle.Face.bottom'}}</label>
                     <input type="number"
                            name="system.vehicle.armour.bottom"
                            value="{{system.vehicle.armour.bottom}}"
@@ -189,7 +189,7 @@
 
 
         <div>
-            <h4>Options</h4>
+            <h4>{{localize 'MGT2.Vehicle.Options'}}</h4>
 
             <ol>
                 {{#each ITEMS_OPTIONS as |item|}}
