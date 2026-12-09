@@ -229,8 +229,8 @@
             "default": "DEX",
             "value": 0
           },
-          "vetinary": {
-            "label": "Vetinary",
+          "veterinary": {
+            "label": "Veterinary",
             "default": "EDU",
             "value": 0
           },
@@ -813,7 +813,7 @@
             "label": "History",
             "value": 0
           },
-          "linquistics": {
+          "linguistics": {
             "label": "Linguistics",
             "value": 0
           },

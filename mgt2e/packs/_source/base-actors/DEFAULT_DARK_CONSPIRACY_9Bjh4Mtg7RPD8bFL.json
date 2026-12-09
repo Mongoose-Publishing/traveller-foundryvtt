@@ -280,9 +280,9 @@
             "id": "handling",
             "value": 0
           },
-          "vetinary": {
+          "veterinary": {
             "default": "EDU",
-            "id": "vetinary",
+            "id": "veterinary",
             "value": 0
           },
           "training": {
@@ -849,8 +849,8 @@
             "id": "history",
             "value": 0
           },
-          "linquistics": {
-            "id": "linquistics",
+          "linguistics": {
+            "id": "linguistics",
             "value": 0
           },
           "philosophy": {

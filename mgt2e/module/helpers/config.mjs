@@ -1211,7 +1211,7 @@ MGT2.SKILLS = {
     "animals": { "default": "INT", "background": true, "requires": "INT",
       "specialities": {
         "handling": { "default": "DEX" },
-        "vetinary": { "default": "EDU" },
+        "veterinary": { "default": "EDU" },
         "training": { "default": "INT" }
       }
     },
@@ -1440,7 +1440,7 @@ MGT2.SKILLS = {
         },
         "history": {
         },
-        "linquistics": {
+        "linguistics": {
         },
         "philosophy": {
         },
