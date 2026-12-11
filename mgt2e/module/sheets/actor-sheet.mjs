@@ -479,11 +479,22 @@ export class MgT2ActorSheet extends foundry.appv1.sheets.ActorSheet {
                     if (h.system === "power") {
                         powerTotal += parseFloat(h.rating);
                     } else {
+                        let p = 0;
                         if (parseFloat(h.power) > 0) {
-                            powerUsed += parseFloat(h.power);
+                            p = parseFloat(h.power);
                         } else if (parseFloat(h.powerPerTon) > 0) {
-                            powerUsed += parseFloat(h.powerPerTon) * t;
+                            p = parseFloat(h.powerPerTon) * t;
                         }
+                        if (h.system === "weapon") {
+                            for (let wId of Object.keys(h.weapons)) {
+                                const w = context.actor.items.get(wId);
+                                if (w && h.weapons[wId].active) {
+                                    const n = h.weapons[wId].quantity;
+                                    p += w.system.weapon.power * n;
+                                }
+                            }
+                        }
+                        powerUsed += (p * parseInt(i.system.quantity)||0);
                     }
                     if  (h.system === "computer") {
                         bandwidthTotal += Number(h.rating) * Number(i.system.quantity);
