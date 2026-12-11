@@ -499,9 +499,6 @@ export async function rollAttack(actor, weapon, attackOptions) {
         if (hasTrait(traits, "ap")) {
             ap += getTraitValue(traits, "ap");
         }
-        if (attackOptions.traits && hasTrait(attackOptions.traits, "ap")) {
-            ap += getTraitValue(attackOptions.traits, "ap");
-        }
         let tl = weapon?weapon.system.tl:0;
 
         if (weapon && attackOptions.isParry) {
