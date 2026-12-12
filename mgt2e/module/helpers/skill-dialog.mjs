@@ -356,8 +356,8 @@ export class MgT2SkillDialog extends Application {
         let difficulty = parseInt(html.find(".skillDialogDifficulty")[0].value);
 
         if (this.actor) {
-            if (remember && this.skillId) {
-                if (this.spec) {
+            if (remember && this.skillId && this.actor.system.skills[this.skillId]) {
+                if (this.spec && this.actor.system.skills[this.skillId].specialities[this.specId]) {
                     this.actor.system.skills[this.skillId].specialities[this.specId].default = cha;
                 } else {
                     this.actor.system.skills[this.skillId].default = cha;

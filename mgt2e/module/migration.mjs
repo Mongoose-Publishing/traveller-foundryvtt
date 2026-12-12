@@ -68,6 +68,47 @@ async function migrateActorData(actor, fromVersion) {
         }
     }
 
+    if (fromVersion < 11) {
+        if (actor.system.skills) {
+            console.log(`Migrating Actor entry ${actor.name} from v${fromVersion} to v11`);
+            let skills = {};
+            for (let s in actor.system.skills) {
+                let skill = actor.system.skills[s];
+                if (s === "animals") {
+                    let specs = {};
+                    for (let sid in skill.specialities) {
+                        if (sid === "vetinary") {
+                            specs["veterinary"] = skill.specialities[sid];
+                            specs["veterinary"].id = "veterinary";
+                        } else {
+                            specs[sid] = skill.specialities[sid];
+                        }
+                    }
+                    skill.specialities = specs;
+                } else if (s === "science") {
+                    let specs = {};
+                    for (let sid in skill.specialities) {
+                        if (sid === "linquistics") {
+                            specs["linguistics"] = skill.specialities[sid];
+                            specs["linguistics"].id = "linguistics";
+                        } else if (sid === "psycology") {
+                            specs["psychology"] = skill.specialities[sid];
+                            specs["psychology"].id = "psychology";
+                        } else {
+                            specs[sid] = skill.specialities[sid];
+                        }
+                    }
+                    skill.specialities = specs;
+                }
+                skills[s] = skill;
+            }
+            await actor.update({"system.skills": skills});
+            await actor.update({"system.skills.animals.specialities.-=vetinary": null})
+            await actor.update({"system.skills.science.specialities.-=linquistics": null})
+            await actor.update({"system.skills.science.specialities.-=psycology": null})
+        }
+    }
+
     return {};
 }
 
@@ -153,22 +194,25 @@ async function migrateItemData(item, fromVersion) {
 }
 
 export async function migrateWorld(fromVersion) {
-    console.log("**** MIGRATE SCHEMA TO v10 ****");
+    console.log("**** MIGRATE SCHEMA TO v11 ****");
 
-    for (let actor of game.actors.contents) {
-        const updateData = migrateActorData(actor, fromVersion);
-        if (!foundry.utils.isEmpty(updateData)) {
-            //console.log(`Migrating Actor entity ${actor.name} from ${fromVersion}`);
-            await actor.update(updateData);
+    if (fromVersion < 11) {
+        for (let actor of game.actors.contents) {
+            const updateData = migrateActorData(actor, fromVersion);
+            if (!foundry.utils.isEmpty(updateData)) {
+                //console.log(`Migrating Actor entity ${actor.name} from ${fromVersion}`);
+                await actor.update(updateData);
+            }
         }
     }
 
-
-    for (let item of game.items.contents) {
-        const updateData = migrateItemData(item, fromVersion);
-        if (!foundry.utils.isEmpty(updateData)) {
-            //console.log(`Migrating Item entity ${item.name} from ${fromVersion}`);
-            await item.update(updateData);
+    if (fromVersion < 10) {
+        for (let item of game.items.contents) {
+            const updateData = migrateItemData(item, fromVersion);
+            if (!foundry.utils.isEmpty(updateData)) {
+                //console.log(`Migrating Item entity ${item.name} from ${fromVersion}`);
+                await item.update(updateData);
+            }
         }
     }
 
@@ -203,7 +247,14 @@ export async function migrateWorld(fromVersion) {
         for (let document of documents) {
             switch (packType) {
                 case "Item":
-                    await migrateItemData(document, fromVersion);
+                    if (fromVersion < 10) {
+                        await migrateItemData(document, fromVersion);
+                    }
+                    break;
+                case "Actor":
+                    if (fromVersion < 11) {
+                        await migrateActorData(document, fromVersion);
+                    }
                     break;
             }
         }
