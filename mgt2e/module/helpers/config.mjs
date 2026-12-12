@@ -1488,8 +1488,9 @@ MGT2.getDefaultSkills = function() {
     if (actorName && game.actors.getName(actorName)?.type === "traveller") {
         skills = game.actors.getName(actorName).system.skills;
     }
-
-    return skills;
+    // Return clone, so that modifying the returned skill list doesn't
+    // modify skills for everybody else.
+    return foundry.utils.deepClone(skills);
 };
 
 MGT2.getFqnSkillLabel = function(skillFqn, skills) {

@@ -674,7 +674,6 @@ Tools.uppInlineDisplay = async function(macro, argsString, title, name) {
             if (!skillVal) skillVal = 0;
             let skillLabel = Tools.getSkillLabel(SKILLS, skillFqn);
             if (!skillLabel) {
-                console.log("skillLabel IS NULL for " + skillFqn);
                 continue;
             }
 
