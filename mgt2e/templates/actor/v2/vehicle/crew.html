@@ -1,6 +1,6 @@
 <section class="tab {{tab.cssClass}} scrollable" data-group="primary" data-tab="crew">
     {{#if ITEMS_ROLES}}
-        <h3>Roles
+        <h3>{{localize 'MGT2.Crew.Roles'}}
             <div class="resource addCrewRole">
                 {{localize 'MGT2.TravellerSheet.AddCrewRole'}}
                 <select class="addRoleSelect" data-action="addRole">
@@ -32,7 +32,7 @@
     {{/if}}
 
     {{#if CREW}}
-        <h3>Crew</h3>
+        <h3>{{localize 'MGT2.TravellerSheet.ShipsCrew'}}</h3>
         <ol class="items-list actor-crew-list grid grid-2col">
             {{#each CREW as |member|}}
                 <li class="actor-crew" data-actor-id="{{member.actor._id}}">
@@ -43,11 +43,11 @@
                     {{{showCrewInfo ../actor member.actor}}}
                     <br/>
                     <div class="item-controls">
-                        <a class="item-control crew-passenger" title="Make passenger" data-action="demoteCrew">
+                        <a class="item-control crew-passenger" title="{{localize 'MGT2.Crew.MakePassenger'}}" data-action="demoteCrew">
                             <i class="fas fa-suitcase"></i></a>
-                        <a class="item-control crew-edit" title="Edit Crew Role" data-action="editCrew">
+                        <a class="item-control crew-edit" title="{{localize 'MGT2.Crew.EditRole'}}" data-action="editCrew">
                             <i class="fas fa-edit"></i></a>
-                        <a class="item-control crew-delete" title="Remove Crew" data-action="removeCrew">
+                        <a class="item-control crew-delete" title="{{localize 'MGT2.Crew.RemoveCrew'}}" data-action="removeCrew">
                             <i class="fas fa-trash"></i></a>
                     </div>
                 </li>
@@ -56,7 +56,7 @@
     {{/if}}
 
     {{#if PASSENGERS}}
-        <h3>Passengers</h3>
+        <h3>{{localize 'MGT2.Vehicle.Sheet.Passengers'}}</h3>
         <ol class="items-list actor-crew-list grid grid-3col">
             {{#each PASSENGERS as |member|}}
                 <li class="actor-crew" data-actor-id="{{member.actor._id}}">
@@ -71,9 +71,9 @@
                         <div>{{member.actor.system.sophont.profession}}</div>
                     {{/if}}
                     <div class="item-controls">
-                        <a class="item-control passenger-crew" title="Make crew" data-action="promoteCrew">
+                        <a class="item-control passenger-crew" title="{{localize 'MGT2.Crew.MakeCrew'}}" data-action="promoteCrew">
                             <i class="fas fa-person-military-pointing"></i></a>
-                        <a class="item-control passenger-delete" title="Remove Crew" data-action="removeCrew">
+                        <a class="item-control passenger-delete" title="{{localize 'MGT2.Crew.RemoveCrew'}}" data-action="removeCrew">
                             <i class="fas fa-trash"></i></a>
                     </div>
                 </li>

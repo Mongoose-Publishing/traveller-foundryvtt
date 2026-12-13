@@ -1,6 +1,6 @@
 
 {{#if coreItems}}
-    <h3>Ship Core</h3>
+    <h3>{{localize 'MGT2.Spacecraft.ShipCore'}}</h3>
     <ol class="items-list actor-items grid grid-3col">
         {{#each coreItems as |item id|}}
         <li class="item item-gear item-status-{{item.system.status}}" data-item-id="{{item._id}}">
@@ -16,11 +16,11 @@
             <span>MCr{{quantity item item.system.cost}}</span>
             {{/if}}
             <div class="item-controls">
-                <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+                <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
             </div>
             {{#if item.system.hardware.armouredBulkhead}}
-                <span class="armoured-bulkhead">ARMOURED</span>
+                <span class="armoured-bulkhead">{{localize 'MGT2.Spacecraft.ARMOURED'}}</span>
             {{/if}}
         </li>
         {{/each}}
@@ -28,7 +28,7 @@
 {{/if}}
 
 {{#if bridgeItems}}
-<h3>Bridge and Electronics</h3>
+<h3>{{localize 'MGT2.Spacecraft.BridgeAndElectronics'}}</h3>
 <ol class="items-list actor-items grid grid-3col">
     {{#each bridgeItems as |item id|}}
     <li class="item item-gear item-status-{{item.system.status}}" data-item-id="{{item._id}}">
@@ -44,11 +44,11 @@
         <span>MCr{{quantity item item.system.cost}}</span>
         {{/if}}
         <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
         </div>
         {{#if item.system.hardware.armouredBulkhead}}
-            <span class="armoured-bulkhead">ARMOURED</span>
+            <span class="armoured-bulkhead">{{localize 'MGT2.Spacecraft.ARMOURED'}}</span>
         {{/if}}
     </li>
     {{/each}}
@@ -56,7 +56,7 @@
 {{/if}}
 
 {{#if weaponItems}}
-<h3>Weapons</h3>
+<h3>{{localize 'MGT2.TravellerSheet.Weapons'}}</h3>
 <ol class="items-list actor-items grid grid-3col">
     {{#each weaponItems as |item id|}}
     <li class="item item-gear item-status-{{item.system.status}}" data-item-id="{{item._id}}">
@@ -75,11 +75,11 @@
             {{{showAttachedWeapons ../actor item}}}
         {{/if}}
         <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
         </div>
         {{#if item.system.hardware.armouredBulkhead}}
-            <span class="armoured-bulkhead">ARMOURED</span>
+            <span class="armoured-bulkhead">{{localize 'MGT2.Spacecraft.ARMOURED'}}</span>
         {{/if}}
     </li>
     {{/each}}
@@ -88,7 +88,7 @@
 
 
 {{#if generalItems}}
-<h3>Systems</h3>
+<h3>{{localize 'MGT2.Spacecraft.Systems'}}</h3>
 <ol class="items-list actor-items grid grid-3col">
     {{#each generalItems as |item id|}}
     <li class="item item-gear item-status-{{item.system.status}}" data-item-id="{{item._id}}">
@@ -104,11 +104,11 @@
         <span>MCr{{quantity item item.system.cost}}</span>
         {{/if}}
         <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
         </div>
         {{#if item.system.hardware.armouredBulkhead}}
-            <span class="armoured-bulkhead">ARMOURED</span>
+            <span class="armoured-bulkhead">{{localize 'MGT2.Spacecraft.ARMOURED'}}</span>
         {{/if}}
     </li>
     {{/each}}
@@ -116,7 +116,7 @@
 {{/if}}
 
 {{#if livingItems}}
-<h3>Living Quarters</h3>
+<h3>{{localize 'MGT2.Spacecraft.LivingQuarters'}}</h3>
 <ol class="items-list actor-items grid grid-3col">
     {{#each livingItems as |item id|}}
     <li class="item item-gear item-status-{{item.system.status}}" data-item-id="{{item._id}}">
@@ -132,11 +132,11 @@
         <span>MCr{{quantity item item.system.cost}}</span>
         {{/if}}
         <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
         </div>
         {{#if item.system.hardware.armouredBulkhead}}
-            <span class="armoured-bulkhead">ARMOURED</span>
+            <span class="armoured-bulkhead">{{localize 'MGT2.Spacecraft.ARMOURED'}}</span>
         {{/if}}
     </li>
     {{/each}}
@@ -144,7 +144,7 @@
 {{/if}}
 
 {{#if cargoItems}}
-<h3>Cargo</h3>
+<h3>{{localize 'MGT2.TravellerSheet.Cargo'}}</h3>
 <ol class="items-list actor-items grid grid-3col">
     {{#each cargoItems as |item id|}}
     <li class="item item-gear item-status-{{item.system.status}}" data-item-id="{{item._id}}">
@@ -160,11 +160,11 @@
         <span>MCr{{quantity item item.system.cost}}</span>
         {{/if}}
         <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
         </div>
         {{#if item.system.hardware.armouredBulkhead}}
-            <span class="armoured-bulkhead">ARMOURED</span>
+            <span class="armoured-bulkhead">{{localize 'MGT2.Spacecraft.ARMOURED'}}</span>
         {{/if}}
     </li>
     {{/each}}

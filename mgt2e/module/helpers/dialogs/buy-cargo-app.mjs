@@ -40,7 +40,6 @@ export class MgT2BuyCargoApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     async _prepareContext(options) {
-        let a = game.i18n.localize("h");
         const context = {
             buttons: [
                 { type: "submit", icon: "fa-solid fa-save", label: "Buy" }

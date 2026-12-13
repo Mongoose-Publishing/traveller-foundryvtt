@@ -13,32 +13,31 @@
 
     <div class="shadow grid grid-5col">
         <div class="resource flex-group-center">
-            <label for="damage" class="resource-label">DAMAGE</label>
+            <label for="damage" class="resource-label">{{localize 'MGT2.DamageDialog.Damage'}}</label>
             <input class="baseDamage" type="text" name="damage" value="{{damage}}" data-dtype="Number"/>
         </div>
         <div class="resource flex-group-center">
-            <label for="ap" class="resource-label">AP</label>
+            <label for="ap" class="resource-label">{{localize 'MGT2.DamageDialog.AP'}}</label>
             <input class="baseAP" type="text" name="ap" value="{{ap}}" data-dtype="Number"/>
         </div>
         <div class="resource flex-group-center">
             <label for="armour" class="resource-label">
-                ARMOUR
-                {{#if armourAsPercentage}} %{{/if}}
+                {{localize 'MGT2.DamageDialog.Armour'}}{{#if armourAsPercentage}} %{{/if}}
             </label>
             <input type="text" name="armour" value="{{armour}}" data-dtype="Number"/>
         </div>
         <div class="resource flex-group-center">
-            <label for="actualDamage" class="resource-label">ACTUAL</label>
+            <label for="actualDamage" class="resource-label">{{localize 'MGT2.DamageDialog.ActualLabel'}}</label>
             <input class="actualDamage" type="text" name="actualDamage" value="{{actualDamage}}" data-dtype="Number"/>
         </div>
         <div class="resource flex-group-center">
-            <label for="multiplier" class="resource-label">{{#if isMissile}}MISSILES{{else}}MULTIPLIER{{/if}}</label>
+            <label for="multiplier" class="resource-label">{{#if isMissile}}{{localize 'MGT2.Spacecraft.Missiles'}}{{else}}{{localize 'MGT2.Spacecraft.Multiplier'}}{{/if}}</label>
             <input type="text" name="multiplier" value="{{multiplier}}" data-dtype="Number"/>
         </div>
     </div>
 
     <p>
-        HITS {{hits}} / {{maxHits}}
+        {{localize 'MGT2.DamageDialog.Hits'}} {{hits}} / {{maxHits}}
     </p>
     <div class="grid grid-10col damageTrack">
         {{#each damageTrack as | style |}}
@@ -48,10 +47,10 @@
 
     {{#if crits}}
     <div class="shadow">
-        <h2>Criticals</h2>
+        <h2>{{localize 'MGT2.Spacecraft.Criticals'}}</h2>
 
         {{#if shipCriticals}}
-            <h3>Current Criticals</h3>
+            <h3>{{localize 'MGT2.Spacecraft.CurrentCriticals'}}</h3>
 
             <div class="grid grid-4col">
                 {{#each shipCriticals as | sev loc |}}
@@ -63,7 +62,7 @@
         {{/if}}
 
         {{#if crits.effectCrit}}
-            <p>Severity {{crits.effectSeverity}} critical from accurate shot.</p>
+            <p>{{localize 'MGT2.Spacecraft.AccurateShotSeverity' severity=crits.effectSeverity}}</p>
 
             <select class="criticalEffectSelect" data-idx="effect">
                 {{selectOptions criticalLabels selected=criticalEffectRoll}}
@@ -71,7 +70,7 @@
         {{/if}}
 
             {{#if crits.criticals}}
-                <h3>Sustained Damage</h3>
+                <h3>{{localize 'MGT2.Spacecraft.SustainedDamage'}}</h3>
 
                 {{#each crits.criticals as | c i |}}
                     {{c.sustained}}% -
@@ -86,7 +85,7 @@
     {{/if}}
 
     <footer class="sheet-footer flexrow">
-        <button type="submit" name="submit" class="damageDone">Done</button>
+        <button type="submit" name="submit" class="damageDone">{{localize 'MGT2.DamageDialog.Done'}}</button>
     </footer>
 
 </form>

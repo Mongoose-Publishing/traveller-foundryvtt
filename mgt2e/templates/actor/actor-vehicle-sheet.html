@@ -26,15 +26,15 @@
             <div class="side-panel armour-box shadow">
                 <label class="box-title">{{localize 'MGT2.TravellerSheet.Armour'}}</label>
                 <div class="grid grid-2col">
-                    <label>Front</label>
+                    <label>{{localize 'MGT2.Vehicle.Face.front'}}</label>
                     <input type="number" name="system.vehicle.armour.front" value="{{system.vehicle.armour.front}}"/>
-                    <label>Rear</label>
+                    <label>{{localize 'MGT2.Vehicle.Face.rear'}}</label>
                     <input type="number" name="system.vehicle.armour.rear" value="{{system.vehicle.armour.rear}}"/>
-                    <label>Sides</label>
+                    <label>{{localize 'MGT2.Vehicle.Face.sides'}}</label>
                     <input type="number" name="system.vehicle.armour.sides" value="{{system.vehicle.armour.sides}}"/>
-                    <label>Top</label>
+                    <label>{{localize 'MGT2.Vehicle.Face.top'}}</label>
                     <input type="number" name="system.vehicle.armour.top" value="{{system.vehicle.armour.top}}"/>
-                    <label>Bottom</label>
+                    <label>{{localize 'MGT2.Vehicle.Face.bottom'}}</label>
                     <input type="number" name="system.vehicle.armour.bottom" value="{{system.vehicle.armour.bottom}}"/>
                 </div>
 
@@ -43,7 +43,7 @@
 
         <div class="character-right">
             <h1 class="charname shadow">
-                <input name="name" type="text" value="{{actor.name}}" placeholder="Name"/>
+                <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'MGT2.Base.Name'}}"/>
             </h1>
 
             <div class="shadow grid grid-3col">
@@ -145,8 +145,8 @@
                                     <span>Cr{{item.system.cost}}</span>
                                 {{/if}}
                                 <div class="item-controls">
-                                    <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                                    <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                                    <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+                                    <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
                                 </div>
                             </li>
                         {{/each}}
@@ -162,7 +162,7 @@
                         </section>
 
                         {{#if roles}}
-                            <h2>Available Crew Roles</h2>
+                            <h2>{{localize 'MGT2.Crew.AvailableRoles'}}</h2>
                             <ol class="items-list actor-items grid grid-3col">
                                 {{#each roles as |item id|}}
                                 <li class="item item-gear ship-cargo" data-item-id="{{item._id}}">
@@ -174,8 +174,8 @@
                                         {{/each}}
                                     </ol>
                                     <div class="item-controls">
-                                        <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                                        <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                                        <a class="item-control item-edit" title="{{localize 'MGT2.EditItem'}}"><i class="fas fa-edit"></i></a>
+                                        <a class="item-control item-delete" title="{{localize 'MGT2.DeleteItem'}}"><i class="fas fa-trash"></i></a>
                                     </div>
                                 </li>
                                 {{/each}}

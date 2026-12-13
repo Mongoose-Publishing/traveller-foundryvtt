@@ -15,7 +15,7 @@
 
     {{#if TARGETS}}
         <div class="shadow">
-            <h4>Targets</h4>
+            <h4>{{localize 'MGT2.Spacecraft.Targets'}}</h4>
 
             <ul class="targets">
                 <select class="attackDialogTargets" name="target">
@@ -43,7 +43,7 @@
 
     <div class="shadow grid grid-2col">
         <div class="boon-selection">
-            <label for="dicetype" class="skillDialogLabel">Roll Type</label>
+            <label for="dicetype" class="skillDialogLabel">{{localize 'MGT2.Dialog.RollType'}}</label>
             <select class="skillDialogRollType" name="dicetype">
                 {{selectOptions rollTypes selected="normal"}}
             </select>
