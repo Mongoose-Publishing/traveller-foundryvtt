@@ -344,6 +344,7 @@ export class MgT2Actor extends Actor {
                 traits += "," + trait;
             }
         }
+        let speedOnce = false;
         for (let feature of actorData.system.vehicle.features.split(",")) {
             if (!feature || !CONFIG.MGT2.VEHICLES.FEATURES[feature]) {
                 continue;
@@ -357,7 +358,15 @@ export class MgT2Actor extends Actor {
                 }
             }
             if (fData.speed) {
-                actorData.system.vehicle.speedBand += parseInt(fData.speed) || 0;
+                if (fData.speedOnce && speedOnce) {
+                    // Special rule for AFV and Tracks feature. Both together only reduce
+                    // speed once.
+                } else {
+                    if (fData.speedOnce) {
+                        speedOnce = true;
+                    }
+                    actorData.system.vehicle.speedBand += parseInt(fData.speed) || 0;
+                }
             }
             if (fData.agility) {
                 actorData.system.vehicle.agility += parseInt(fData.agility) || 0;
