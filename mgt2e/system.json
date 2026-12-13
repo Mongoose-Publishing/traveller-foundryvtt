@@ -2,7 +2,7 @@
   "id": "mgt2e",
   "title": "Mongoose Traveller 2e",
   "description": "A system for Mongoose Traveller 2e. This includes rules specific to this version of Traveller.",
-  "version": "0.25.2.0",
+  "version": "0.26.0.0",
   "compatibility": {
     "minimum": 13,
     "verified": 14,
@@ -31,6 +31,7 @@
       "system": "mgt2e",
       "module": "mgt2e",
       "path": "packs/base-items",
+      "banner": "systems/mgt2e/assets/banners/item-banner.webp",
       "type": "Item"
     },
     {
@@ -39,6 +40,7 @@
       "system": "mgt2e",
       "module": "mgt2e",
       "path": "packs/base-actors",
+      "banner": "systems/mgt2e/assets/banners/actor-banner.webp",
       "type": "Actor"
     },
     {
@@ -47,6 +49,7 @@
       "system": "mgt2e",
       "module": "mgt2e",
       "path": "packs/traveller-docs",
+      "banner": "systems/mgt2e/assets/banners/journalentry-banner.webp",
       "type": "JournalEntry"
     },
     {
@@ -55,6 +58,7 @@
       "system": "mgt2e",
       "module": "mgt2e",
       "path": "packs/base-macros",
+      "banner": "systems/mgt2e/assets/banners/macro-banner.webp",
       "type": "Macro"
     },
     {
@@ -63,6 +67,7 @@
       "system": "mgt2e",
       "module": "mgt2e",
       "path": "packs/base-scenes",
+      "banner": "systems/mgt2e/assets/banners/scene-banner.webp",
       "type": "Scene"
     },
     {
@@ -71,6 +76,7 @@
       "system": "mgt2e",
       "module": "mgt2e",
       "path": "packs/base-tables",
+      "banner": "systems/mgt2e/assets/banners/rolltable-banner.webp",
       "type": "RollTable"
     }
   ],
@@ -123,6 +129,6 @@
   "secondaryTokenAttribute": null,
   "url": "https://github.com/Mongoose-Publishing/traveller-foundryvtt/",
   "manifest": "https://github.com/Mongoose-Publishing/traveller-foundryvtt/raw/latest/release/system.json",
-  "download": "https://github.com/Mongoose-Publishing/traveller-foundryvtt/raw/v0.25.2/release/mongoose-traveller.zip",
+  "download": "https://github.com/Mongoose-Publishing/traveller-foundryvtt/raw/v0.26.0/release/mongoose-traveller.zip",
   "license": "https://github.com/Mongoose-Publishing/traveller-foundryvtt/raw/latest/LICENSE.txt"
 }

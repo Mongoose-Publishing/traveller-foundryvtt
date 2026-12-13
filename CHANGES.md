@@ -1,5 +1,26 @@
 # Release Notes
 
+# 0.26.0 (Beta)
+
+Includes a migration (to schema 11). This updates internal skill names to fix some spelling
+errors. veterinary, psychology and linguistics specialities have all been updated. Existing
+actors will be updated on first run after upgrade. Any effects or macros that reference the
+old spellings will need to be updated manually.
+
+* Improvements to vehicle design sheet. Fixed problem with armour options. Expanded use of
+  active effects as part of the vehicle design process. Control systems, autopilot, sensors
+  now have active effect options.
+* Hover text added to attack rolls, to show individual dice values. Double 6 and double 1
+  results now highlighted in green or red.
+* Fixed bug where AP was being counted twice.
+* Spacecraft weapon mounts now count the power of attached weapons. Power for multiple mounts
+  counted correctly.
+* Fixed spelling on some internal skill names.
+* Fixed problem where the default skill list was being modified when it shouldn't be. A micro
+  or auto generated NPC with a new skill would add that skill to the default list, and it would
+  apply to all future actors created in that session.
+* Added custom banner graphics for included compendium packs.
+
 # 0.25.2 (Beta)
 
 * NPCs now have a roleplaying notes field.
