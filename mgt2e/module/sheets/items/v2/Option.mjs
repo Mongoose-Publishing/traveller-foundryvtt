@@ -39,16 +39,20 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
             template: "systems/mgt2e/templates/item/v2/description.html",
             scrollable: ['']
         },
-        "manipulators": {
+        manipulators: {
             template: "systems/mgt2e/templates/item/v2/option/robot-manipulators.html",
             scrollable: [''],
         },
-        "armour": {
+        armour: {
             template: "systems/mgt2e/templates/item/v2/option/armour.html",
             scrollable: [''],
         },
-        "weapon": {
+        weapon: {
             template: "systems/mgt2e/templates/item/v2/option/weapon.html",
+            scrollable: [''],
+        },
+        sensors: {
+            template: "systems/mgt2e/templates/item/v2/option/sensors.html",
             scrollable: [''],
         },
         effects: {
@@ -88,6 +92,9 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
                 break;
             case "weapon":
                 tabs.weapon = this._addTab("primary", "weapon");
+                break;
+            case "sensors":
+                tabs.sensors = this._addTab("primary", "sensors");
                 break;
         }
         return  tabs ;
@@ -235,6 +242,8 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
                 break;
             case "weapon":
                 this._prepareWeapon(context);
+                break;
+            case "sensors":
                 break;
         }
 

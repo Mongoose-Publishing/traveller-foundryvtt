@@ -1617,6 +1617,7 @@
   "MGT2.ItemTab.manipulators": "Manipulators",
   "MGT2.ItemTab.armour":  "Armour",
   "MGT2.ItemTab.weapon":  "Weapon",
+  "MGT2.ItemTab.sensors": "Sensors",
 
   "MGT2.Option.Type.general": "General",
   "MGT2.Option.Type.core": "Core Systems",
@@ -1641,6 +1642,12 @@
   "MGT2.Option.Label.PopUp": "PopUp",
   "MGT2.Option.Label.Facing": "Facing",
   "MGT2.Option.Label.FireControl": "Fire Control",
+
+  "MGT2.Option.Label.Hardened": "Hardened",
+  "MGT2.Option.Label.HighFidelity": "High Fidelity",
+  "MGT2.Option.Label.IncreasedRange": "Increased Range",
+  "MGT2.Option.Label.SensorMast": "Sensor Mast",
+  "MGT2.Option.Label.UnderwaterSensors": "Underwater Sensors",
 
   "MGT2.Vehicle.MountType.fixed": "Fixed Mount",
   "MGT2.Vehicle.MountType.hardpoint": "Hardpoint",

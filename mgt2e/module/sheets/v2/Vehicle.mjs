@@ -298,7 +298,7 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
                 assigned += VEHICLE.armour[a];
             }
         }
-        context.unassignedArmour = VEHICLE.armour.total - assigned;
+        context.unassignedArmour = 5 * VEHICLE.armour.total - assigned;
 
         context.TYPE_SELECT = {};
         for (let t in CONFIG.MGT2.VEHICLES.TYPE) {
@@ -337,7 +337,6 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
             }
         }
         context.TRAITS = {};
-
 
         context.SELECT_TECHLEVEL = {};
         for (let tl=0; tl < 20; tl++) {
@@ -604,8 +603,6 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
             }
         }
         new MgT2VehicleDamageApp(this.document, options).render(true);
-
-
     }
 
     static async #onEditImage(event, target) {
