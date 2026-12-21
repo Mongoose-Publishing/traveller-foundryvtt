@@ -289,7 +289,7 @@ export class MgT2Actor extends Actor {
         actorData.system.vehicle.cost = typeData.cost * spaces;
         actorData.system.vehicle.availableSpaces = spaces;
         let costModifier = 0;
-
+        actorData.system.vehicle.shipping = spaces * parseFloat(typeData.shipping);
         // Performance
         let speedBand = 0;
         let range = 0;

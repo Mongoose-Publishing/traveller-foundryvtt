@@ -384,6 +384,8 @@ export class MgT2eActorV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
         context.ITEMS_GEAR = [];
         context.ITEMS_MOUNTS = [];
         context.ITEMS_ROLES = [];
+        context.ITEMS_CORE = [];
+        context.SPACES_USED = 0;
 
         for (let item of this.document.items) {
             if ([ "weapon" ].includes(item.type)) {
@@ -394,12 +396,20 @@ export class MgT2eActorV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
                 context.ITEMS_ROLES.push(item);
             } else if ([ "option" ].includes(item.type)) {
                 context.ITEMS_OPTIONS.push(item);
+                if (item.system.option.model === "vehicle") {
+                    const spaces = parseFloat(item.system.option.spaces) || 0;
+                    context.SPACES_USED += spaces * parseInt(item.system.quantity);
+                }
                 switch (item.system.option.type) {
                     case "armour":
                         context.ITEMS_ARMOUR.push(item);
+                        context.ITEMS_CORE.push(item);
                         break;
                     case "weapon":
                         context.ITEMS_MOUNTS.push(item);
+                        break;
+                    case "sensors": case "comms": case "autopilot": case "control": case "core":
+                        context.ITEMS_CORE.push(item);
                         break;
                 }
             } else {

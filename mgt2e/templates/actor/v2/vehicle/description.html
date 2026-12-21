@@ -33,11 +33,13 @@
          data-action="editImage" data-field="img"
          data-actor-id="{{actor._id}}"/>
 
-    <prose-mirror name="system.description"
-                  data-document-uuid="{{actor.uuid}}"
-                  value="{{system.description}}"
-                  collaborative="false"
-                  toggled="true">
-        {{{enrichedDescription}}}
-    </prose-mirror>
+    <div class="item-description">
+        <prose-mirror name="system.description" class="item-description"
+                      data-document-uuid="{{actor.uuid}}"
+                      value="{{system.description}}"
+                      collaborative="false"
+                      toggled="true">
+            {{{enrichedDescription}}}
+        </prose-mirror>
+    </div>
 </section>

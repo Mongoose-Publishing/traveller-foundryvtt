@@ -670,6 +670,12 @@
   "MGT2.Vehicle.Face.port": "Port",
   "MGT2.Vehicle.Face.starboard": "Starboard",
 
+  "MGT2.EquipmentType.Core": "Core Systems",
+  "MGT2.EquipmentType.Mounts": "Weapon Mounts",
+  "MGT2.EquipmentType.Weapons": "Weapons",
+  "MGT2.EquipmentType.Gear": "Gear",
+  "MGT2.EquipmentType.Roles": "Crew Roles",
+
   "MGT2.Vehicle.Sheet.NoArmourItem": "Add vehicle armour option to equipment to set armour",
   "MGT2.Vehicle.Sheet.BaseArmour": "Base",
   "MGT2.Vehicle.Sheet.BaseArmourText": "Free armour added from the armour type",
@@ -1618,12 +1624,14 @@
   "MGT2.ItemTab.armour":  "Armour",
   "MGT2.ItemTab.weapon":  "Weapon",
   "MGT2.ItemTab.sensors": "Sensors",
+  "MGT2.ItemTab.seating": "Seating",
 
   "MGT2.Option.Type.general": "General",
   "MGT2.Option.Type.core": "Core Systems",
   "MGT2.Option.Type.control": "Control Systems",
   "MGT2.Option.Type.camouflage": "Camouflage",
   "MGT2.Option.Type.autopilot": "Autopilot",
+  "MGT2.Option.Type.seating": "Seating",
   "MGT2.Option.Type.comms": "Communications",
   "MGT2.Option.Type.sensors": "Sensors",
   "MGT2.Option.Type.armour": "Armour",
@@ -1632,6 +1640,9 @@
   "MGT2.Option.Type.endurance": "Endurance",
   "MGT2.Option.Type.agility": "Agility",
   "MGT2.Option.Type.manipulator": "Manipulator",
+
+  "MGT2.Option.SeatingType.crew": "Crew",
+  "MGT2.Option.SeatingType.passenger": "Passenger",
 
   "MGT2.Option.Label.BaseProtection": "Base protection",
   "MGT2.Option.Label.MaxProtection": "Max Protection",
@@ -1642,6 +1653,7 @@
   "MGT2.Option.Label.PopUp": "PopUp",
   "MGT2.Option.Label.Facing": "Facing",
   "MGT2.Option.Label.FireControl": "Fire Control",
+  "MGT2.Option.Label.SeatingType": "Seating",
 
   "MGT2.Option.Label.Hardened": "Hardened",
   "MGT2.Option.Label.HighFidelity": "High Fidelity",
@@ -1658,6 +1670,13 @@
   "MGT2.Vehicle.MountType.multibay": "Multi-Bay",
   "MGT2.Vehicle.MountType.turret": "Turret",
   "MGT2.Vehicle.MountType.popup": "Popup Turret",
+
+  "MGT2.Vehicle.MountText.fixed": "Weapons up to 250kg / space",
+  "MGT2.Vehicle.MountText.hardpoint": "Any weapon size (normally one-shot or drones",
+  "MGT2.Vehicle.MountText.pintle": "Weapons up to 500kg",
+  "MGT2.Vehicle.MountText.bay": "Weapons up to 250kg / space (normally one-shot or drones)",
+  "MGT2.Vehicle.MountText.fixed": "Weapons up to 250kg / space",
+  "MGT2.Vehicle.MountText.turret": "Weapons up to 1000kg (or 4 spaces) / space",
 
   "MGT2.Vehicle.FireControl.none": "None",
   "MGT2.Vehicle.FireControl.scope": "Scope",

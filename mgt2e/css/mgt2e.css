@@ -279,3 +279,7 @@ select.attacker-select {
 .mgt2e .effects-list-simple .effect {
   background-color: var(--mongoose-blue);
 }
+
+prose-mirror {
+  min-height: 300px;
+}

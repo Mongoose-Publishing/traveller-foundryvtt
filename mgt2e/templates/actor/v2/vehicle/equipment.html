@@ -1,5 +1,35 @@
 <section class="tab {{tab.cssClass}} scrollable" data-group="primary" data-tab="equipment">
-    <h2>Equipment</h2>
+
+    <h2>{{localize "MGT2.EquipmentType.Core"}}</h2>
+    <ol class="items-list grid grid-3col">
+        {{#each ITEMS_CORE as |item id|}}
+            {{{itemBlock actor item}}}
+        {{/each}}
+    </ol>
+
+    <h2>{{localize "MGT2.EquipmentType.Mounts"}}</h2>
+    <ol class="items-list grid grid-3col">
+        {{#each ITEMS_MOUNTS as |item id|}}
+            {{{itemBlock actor item}}}
+        {{/each}}
+    </ol>
+
+    <h2>{{localize "MGT2.EquipmentType.Weapons"}}</h2>
+    <ol class="items-list grid grid-3col">
+        {{#each ITEMS_WEAPONS as |item id|}}
+            {{{itemBlock actor item}}}
+        {{/each}}
+    </ol>
+
+    <h2>{{localize "MGT2.EquipmentType.Roles"}}</h2>
+    <ol class="items-list grid grid-3col">
+        {{#each ITEMS_ROLES as |item id|}}
+            {{{itemBlock actor item}}}
+        {{/each}}
+    </ol>
+
+
+    <h2>{{localize "MGT2.EquipmentType.Gear"}}</h2>
     <ol class="items-list grid grid-3col">
         {{#each items as |item id|}}
             {{{itemBlock actor item}}}

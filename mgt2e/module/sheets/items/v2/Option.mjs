@@ -55,6 +55,10 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
             template: "systems/mgt2e/templates/item/v2/option/sensors.html",
             scrollable: [''],
         },
+        seating: {
+            template: "systems/mgt2e/templates/item/v2/option/seating.html",
+            scrollable: [''],
+        },
         effects: {
             template: "systems/mgt2e/templates/item/v2/effects.html",
             scrollable: ['']
@@ -96,6 +100,8 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
             case "sensors":
                 tabs.sensors = this._addTab("primary", "sensors");
                 break;
+            case "seating":
+                tabs.seating = this._addTab("primary", "seating");
         }
         return  tabs ;
     }
@@ -290,6 +296,12 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
         }
     }
 
+    _prepareSeating(context) {
+        context.SELECT_SEATING = {};
+        context.SELECT_SEATING["crew"] = game.i18n.localize("MGT2.Option.SeatingType.crew");
+        context.SELECT_SEATING["passenger"] = game.i18n.localize("MGT2.Option.SeatingType.passenger");
+    }
+
     _prepareManipulators(context) {
         context.SELECT_SIZE = {};
         context.SELECT_SIZE["-3"] = "Small -3";
@@ -335,8 +347,8 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
         }
 
         context.SELECT_POPUP = {};
-        context.SELECT_POPUP[0] = "No";
-        context.SELECT_POPUP[1] = "Yes";
+        context.SELECT_POPUP[0] = game.i18n.localize("MGT2.Base.No");
+        context.SELECT_POPUP[1] = game.i18n.localize("MGT2.Base.Yes");
 
         context.SELECT_FIRECONTROL = {};
         for (let f of [ "none", "scope", "basic", "improved", "enhanced", "advanced"]) {
@@ -362,29 +374,35 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
                 if (w.type === "weapon") {
                     switch (this.document.system.option.weapon.mountType) {
                         case "fixed":
-                            context.MOUNT_TEXT = "Weapons up to 250kg / space";
+                            context.MOUNT_TEXT = game.i18n.localize("MGT2.Vehicle.MountText.fixed");
                             if (w.system.weight <= mountSize * 250) {
                                 context.WEAPONS_LIST.push(w);
                             }
                             break;
                         case "hardpoint":
-                            context.MOUNT_TEXT = "Any weapon size (normally oneshot or drones)";
+                            context.MOUNT_TEXT = game.i18n.localize("MGT2.Vehicle.MountText.hardpoint");
                             context.WEAPONS_LIST.push(w);
                             break;
                         case "pintle": case "ring":
-                            context.MOUNT_TEXT = "Weapons up to 500kg";
+                            context.MOUNT_TEXT = game.i18n.localize("MGT2.Vehicle.MountText.pintle");
                             if (w.system.weight <= 500) {
                                 context.WEAPONS_LIST.push(w);
                             }
                             break;
-                        case "bay":
-                            context.MOUNT_TEXT = "Weapons up to 250kg / space, normally one-shot or drones";
+                        case "bay": case "multibay":
+                            context.MOUNT_TEXT = game.i18n.localize("MGT2.Vehicle.MountText.bay");
                             if (w.system.weight <= mountSize * 250) {
                                 context.WEAPONS_LIST.push(w);
                             }
                             break;
+                        case"turret":
+                            context.MOUNT_TEXT = game.i18n.localize("MGT2.Vehicle.MountText.turret");
+                            if (w.system.weight <= mountSize * 1000) {
+                                context.WEAPONS_LIST.push(w);
+                            }
+                            break;
                         default:
-                            context.MOUNT_TEXT = "Whatever";
+                            context.MOUNT_TEXT = "";
                             context.WEAPONS_LIST.push(w);
                             break;
                     }
@@ -409,6 +427,8 @@ export class MgT2eOptionSheet extends MgT2eItemV2 {
             if (this.document.system.option.type === "armour") {
                 this._prepareArmour(context);
             }
+        } else if (partId === "seating") {
+            this._prepareSeating(context);
         }
 
         return context;

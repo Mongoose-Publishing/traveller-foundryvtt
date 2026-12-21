@@ -840,7 +840,8 @@ MGT2.VEHICLES = {
         "comms": {},
         "sensors": {},
         "armour": {},
-        "weapon": {}
+        "weapon": {},
+        "seating": {}
     }
 };
 

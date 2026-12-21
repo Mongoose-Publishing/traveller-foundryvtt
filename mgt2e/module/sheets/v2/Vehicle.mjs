@@ -169,10 +169,6 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
         }
 
         const spaces = parseInt(this.document.system.vehicle.spaces) || 0;
-        const shipping = parseInt(Math.ceil(typeConfig.shipping * spaces));
-        if (shipping !== parseInt(this.document.system.vehicle.shipping)) {
-            await this.document.update({"system.vehicle.shipping": shipping});
-        }
     }
 
     async _calculateHits() {
@@ -255,6 +251,8 @@ export class MgT2eVehicleSheet extends MgT2eActorV2 {
         // List Items
         await this._prepareItems(context);
         await this._prepareCrew(context);
+
+        VEHICLE.availableSpaces -= context.SPACES_USED;
 
         VEHICLE.armour.total = 0;
         VEHICLE.armour.max = 0;
