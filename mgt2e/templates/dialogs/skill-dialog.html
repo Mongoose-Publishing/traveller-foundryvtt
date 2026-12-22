@@ -1,0 +1,106 @@
+<div class="mgt2e skill-dialog">
+    <h3 class="skill-dialog-title">
+        {{#if chaOnly}}
+            {{characteristic}}
+        {{else}}
+            {{#if cost}}
+                {{characteristic}}
+                <span> + </span>
+            {{else if showCha}}
+                <select class="skillDialogCha" name="characteristic">
+                    {{selectOptions CHA_SELECT selected=characteristic}}
+                </select>
+                <span> + </span>
+            {{/if}}
+            {{#if spec}}
+                {{skillText}}
+                {{#if spec.augmented}}
+                    [{{spec.augmented}}<sup>*</sup>]
+                {{else}}
+                    [{{value}}]
+                {{/if}}
+            {{else}}
+                {{#if skill}}
+                    {{skillText}} [{{value}}]
+                {{else}}
+                    <i>untrained</i> [{{value}}]
+                {{/if}}
+            {{/if}}
+        {{/if}}
+    </h3>
+    {{#if showCha}}
+        {{#unless cost}}
+            <label class="skillDialogRemember">
+                <input class="rememberChaCheck" type="checkbox" name="remember"/>
+                <span>{{localize "MGT2.Dialog.RememberCharacteristic"}}</span>
+            </label>
+        {{/unless}}
+    {{/if}}
+
+    {{#if expert includeZero=false}}
+        <p>Expert/{{expert}}</p>
+    {{/if}}
+
+    {{#if description}}
+        <p style="max-width: 500px">{{{description}}}</p>
+    {{/if}}
+
+    {{{augmentedSkill skill spec}}}
+
+    {{#if physicalDM includeZero=false}}
+        <p>
+            Physical DM {{physicalDM}}
+        </p>
+    {{/if}}
+
+    {{#if rollEffects}}
+        <div class="roll-effects-summary">
+            <span class="roll-effects-title">{{localize "MGT2.Dialog.ActiveEffects"}}</span>
+            <ul class="roll-effects-list">
+                {{#each rollEffects}}
+                    <li class="roll-effect-entry">
+                        <span class="roll-effect-name">{{name}}</span>
+                        <span class="roll-effect-detail">
+                            {{#if target}}{{target}} — {{/if}}{{label}}
+                        </span>
+                    </li>
+                {{/each}}
+            </ul>
+        </div>
+    {{/if}}
+
+    <div class="grid grid-2col">
+        <div class="skill-boon">
+            <label for="rollmode" class="skillDialogLabel">{{localize "MGT2.Dialog.RollMode"}}</label>
+            <select class="skillDialogRollMode" name="rollmode">
+                {{selectOptions MODE_SELECT selected=mode}}
+            </select>
+        </div>
+
+        <div class="skill-difficulty">
+            <label for="difficulty" class="skillDialogLabel">{{localize "MGT2.Difficulty"}}</label>
+            <select class="skillDialogDifficulty" name="difficulty">
+                {{selectOptions TARGET_SELECT selected=target}}
+            </select>
+        </div>
+
+        <div class="skill-boon">
+            <label for="rolltype" class="skillDialogLabel">{{localize "MGT2.Dialog.RollType"}}</label>
+            <select class="skillDialogRollType" name="rolltype">
+                {{selectOptions BOON_SELECT selected=boonBane}}
+            </select>
+        </div>
+
+        <div class="skill-dm">
+            <label for="dm" class="skillDialogLabel">{{localize "MGT2.DM"}}</label>
+            <input class="skillDialogDM" name="dm" type="Number" data-dtype="Number" value="{{defaultDM}}"/>
+        </div>
+
+        {{#if cost}}
+            <div class="skill-cost">
+                <label for="cost" class="skillDialogLabel">{{localize "MGT2.Dialog.SkillCost" cha=characteristic}}</label>
+                <input class="skillDialogCost" name="cost" type="Number" data-dtype="Number" value="{{cost}}"/>
+            </div>
+        {{/if}}
+    </div>
+</div>

@@ -2,7 +2,6 @@
 // noinspection JSUnresolvedReference
 
 import {onManageActiveEffect, prepareActiveEffectCategories} from "../helpers/effects.mjs";
-import {MgT2SkillDialog } from "../helpers/skill-dialog.mjs";
 import {MgT2XPDialog } from "../helpers/xp-dialog.mjs";
 import {MgT2QuantityDialog } from "../helpers/quantity-dialog.mjs";
 import {MgT2AddSkillDialog } from "../helpers/add-skill-dialog.mjs";
@@ -13,7 +12,6 @@ import {rollSkill} from "../helpers/dice-rolls.mjs";
 import {skillLabel} from "../helpers/dice-rolls.mjs";
 import {MgT2Item} from "../documents/item.mjs";
 import { MGT2 } from "../helpers/config.mjs";
-import {NpcIdCard} from "../helpers/id-card.mjs";
 import {randomiseAssociate} from "../helpers/utils/character-utils.mjs";
 import {
     buyCargoDialog, embarkPassengerDialog,
@@ -23,6 +21,7 @@ import {
 import {MgT2CharacteristicDamageApp} from "../helpers/dialogs/characteristic-damage.mjs";
 import {addPackageToActor} from "../helpers/utils/package-utils.mjs";
 import {chooseWeaponMount, executeCrewWeaponAttack} from "../helpers/utils/weapon-mount-utils.mjs";
+import {MgT2eSkillApp} from "../helpers/dialogs/MgT2eSkillApp.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 
@@ -1772,7 +1771,7 @@ export class MgT2ActorSheet extends foundry.appv1.sheets.ActorSheet {
                 }
             }
 
-            new MgT2SkillDialog(actorCrew, skill, {
+            new MgT2eSkillApp(actorCrew, skill, {
                 "dm": dm,
                 "cha": cha,
                 "difficulty": target,
@@ -1932,7 +1931,7 @@ export class MgT2ActorSheet extends foundry.appv1.sheets.ActorSheet {
         const skillFqn = data.skill;
         const skillOptions = data.options?JSON.parse(data.options):null;
 
-        new MgT2SkillDialog(this.actor, skillFqn, skillOptions).render(true);
+        new MgT2eSkillApp(actor, skillFqn, skillOptions).render(true);
     }
 
     async addPackageToActor(actor) {
@@ -2592,7 +2591,7 @@ export class MgT2ActorSheet extends foundry.appv1.sheets.ActorSheet {
         if (event.ctrlKey || event.metaKey) {
             new MgT2XPDialog(actor, skillId, specId, cha).render(true);
         } else if (!quickRoll) {
-            new MgT2SkillDialog(actor, skillFqn, {
+            new MgT2eSkillApp(actor, skillFqn, {
                 "cha": cha
             }).render(true);
         } else {

@@ -7,6 +7,7 @@ import {
     executeV2DirectWeaponAttack,
     getMountedWeapon
 } from "../../helpers/utils/weapon-mount-utils.mjs";
+import {MgT2eSkillApp} from "../../helpers/dialogs/MgT2eSkillApp.mjs";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -222,7 +223,7 @@ export class MgT2eActorV2 extends HandlebarsApplicationMixin(ActorSheetV2) {
                 let target = isNaN(action.target)?null:parseInt(action.target);
                 let dm = action.dm?action.dm:0;
                 if (skill) {
-                    new MgT2SkillDialog(crewActor, skill, {
+                    new MgT2eSkillApp(crewActor, skill, {
                         "dm": dm,
                         "cha": cha,
                         "difficulty": target,

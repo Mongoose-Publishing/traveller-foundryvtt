@@ -1,0 +1,29 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="sensors">
+    <div class="grid flex-group-center grid-4col">
+        <div class="resource">
+            <input type="checkbox" name="system.option.sensors.hardened" data-dtype="Boolean"
+                   {{checked system.option.sensors.hardened}}/>
+            <label class="item-label">{{localize "MGT2.Option.Label.Hardened"}}</label>
+        </div>
+        <div class="resource">
+            <input type="checkbox" name="system.option.sensors.highFidelity" data-dtype="Boolean"
+                   {{checked system.option.sensors.highFidelity}}/>
+            <label class="item-label">{{localize "MGT2.Option.Label.HighFidelity"}}</label>
+        </div>
+        <div class="resource">
+            <input type="checkbox" name="system.option.sensors.increasedRange" data-dtype="Boolean"
+                   {{checked system.option.sensors.increasedRange}}/>
+            <label class="item-label">{{localize "MGT2.Option.Label.IncreasedRange"}}</label>
+        </div>
+        <div class="resource">
+            <input type="checkbox" name="system.option.sensors.mast" data-dtype="Boolean"
+                   {{checked system.option.sensors.mast}}/>
+            <label class="item-label">{{localize "MGT2.Option.Label.SensorMast"}}</label>
+        </div>
+        <div class="resource">
+            <input type="checkbox" name="system.option.sensors.underwater" data-dtype="Boolean"
+                   {{checked system.option.sensors.underwater}}/>
+            <label class="item-label">{{localize "MGT2.Option.Label.UnderwaterSensors"}}</label>
+        </div>
+    </div>
+</section>

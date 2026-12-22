@@ -46,6 +46,7 @@ import {
 import {onManageActiveEffect} from "./helpers/effects.mjs";
 import {initConfigSettings, initSocketEvents, initStatusEffects} from "./init-tasks.mjs";
 import {addPackageToActor} from "./helpers/utils/package-utils.mjs";
+import {MgT2eSkillApp} from "./helpers/dialogs/MgT2eSkillApp.mjs";
 const  { renderTemplate } = foundry.applications.handlebars;
 
 const { Actors, Items } = foundry.documents.collections;
@@ -877,7 +878,7 @@ function rollSkillMacro(skillName, options) {
   }
 
   if (options.agent) {
-      new MgT2SkillDialog(null, skillName, options).render(true);
+      new MgT2eSkillApp(null, skillName, options).render(true);
       return;
   }
 
@@ -905,7 +906,7 @@ function rollSkillMacro(skillName, options) {
   if (game.settings.get("mgt2e", "quickRolls") || options.quick) {
       rollSkill(actor, skillName, options);
   } else {
-      new MgT2SkillDialog(actor, skillName, options).render(true);
+      new MgT2eSkillApp(actor, skillName, options).render(true);
   }
 }
 

@@ -1,0 +1,424 @@
+import {MgT2Item} from "../../documents/item.mjs";
+import {Tools} from "../chat/tools.mjs";
+import {MGT2} from "../config.mjs";
+import {rollSkill, skillLabel} from "../dice-rolls.mjs";
+const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
+
+// see: https://foundryvtt.wiki/en/development/api/applicationv2
+export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
+
+    // this.actor : The character actually doing the firing.
+    // attackOptions:
+    //    vehicle: if attached to a vehicle, the vehicle actor.
+    constructor(actor, skillFqn, skillOptions) {
+        super();
+        this.actor = actor;
+        this.skillFqn = skillFqn;
+        this.skillOptions = skillOptions || {};
+
+        if (skillFqn === "undefined") {
+            this.skillFqn = null;
+        }
+        this.skillId = null;
+        this.specId = null;
+        this.chaOnly = false;
+
+        if (this.skillFqn) {
+            this.skillId = this.skillFqn;
+            if (this.skillFqn.indexOf(".")) {
+                this.skillId = this.skillFqn.split(".")[0];
+                this.specId = this.skillFqn.split(".")[1];
+
+                if (actor) {
+                    this.skillData = actor.system.skills[this.skillId];
+                    if (this.specId === "") {
+                        this.specId = null;
+                    } else if (this.specId && this.skillData.specialities) {
+                        this.specData = this.skillData.specialities[this.specId];
+                    }
+                } else {
+                    this.skillData = MGT2.getDefaultSkills()[this.skillId];
+                    if (this.specId) {
+                        this.specData = this.skillData.specialities[this.specId];
+                    }
+                }
+            } else {
+                this.skillData = actor.system.skills[this.skillId];
+                this.specData = null;
+            }
+        } else {
+            this.chaOnly = true;
+        }
+
+        const data = actor?actor.system:null;
+
+        let untrainedValue = -3;
+        if (data?.skills["jackofalltrades"]?.trained) {
+            untrainedValue = parseInt(data.skills["jackofalltrades"].value) - 3;
+            if (isNaN(untrainedValue)) {
+                untrainedValue = -3;
+            }
+        }
+        this.value = untrainedValue;
+        this.cha = skillOptions.cha;
+        this.expert = skillOptions.expert?skillOptions.expert:0;
+        this.augment = 0;
+        this.augdm = 0;
+        this.penalty = 0;
+
+        this.defaultDm = skillOptions.dm?skillOptions.dm:0;
+        this.boonBane = skillOptions.rollType?skillOptions.rollType:"normal";
+        this.target = skillOptions.difficulty?skillOptions.difficulty:8;
+        this.description = skillOptions.description;
+        this.mode = skillOptions.rollMode?skillOptions.rollMode:game.settings.get("core", "rollMode");
+
+        if (skillOptions.agent) {
+            // This is a direct skill roll without a character.
+            this.actor = null;
+            this.data = null;
+            this.cha = null;
+            this.value = skillOptions.level;
+
+            this.skillText = skillLabel(this.skillData, this.skillId);
+            if (this.specId) {
+                this.skillText += " (" + skillLabel(this.specData, this.specId) + ")";
+            }
+            return;
+        }
+        this.skillText = actor.getSkillLabel(skillFqn, false);
+
+        if (this.skillData) {
+            if (!this.cha) {
+                this.cha = this.skillData.default;
+            }
+            if (this.skillData.expert) {
+                this.expert = parseInt(this.skillData.expert);
+            }
+            if (this.skillData.augdm && parseInt(this.skillData.augdm) > 0) {
+                this.augdm = parseInt(this.skillData.augdm);
+            }
+            if (this.skillData.boon === "boon") {
+                this.boonBane = "boon";
+            } else if (this.skillData.boon === "bane") {
+                this.boonBane = "bane";
+            }
+            if (this.skillData.trained) {
+                if (this.skillData.individual && this.specData) {
+                    // Treat as untrained so far.
+                } else {
+                    this.value = this.skillData.value;
+                }
+
+                if (this.skillData.augment && parseInt(this.skillData.augment) > 0) {
+                    this.skillData.augment = parseInt(this.skillData.augment);
+                }
+                if (this.specData) {
+                    if (!this.skillData.individual || this.specData.trained) {
+                        this.value = this.specData.value;
+                    }
+                    if (this.specData.default && !this.cha) {
+                        this.cha = this.specData.default;
+                    }
+                    if (this.specData.expert) {
+                        this.expert = parseInt(this.specData.expert);
+                    }
+                }
+            } else {
+                this.value = untrainedValue;
+                if (this.specData && this.specData.expert) {
+                    this.expert = parseInt(this.specData.expert);
+                }
+            }
+        } else if (this.cha) {
+            this.characteristic = actor.system.characteristics[this.cha];
+            this.value = this.characteristic.dm;
+        }
+        // Apply characteristic boon/bane from augmentation effects
+        if (this.cha && actor.system.characteristics?.[this.cha]?.boon) {
+            this.boonBane = actor.system.characteristics[this.cha].boon;
+        }
+        this.skillText = actor.getSkillLabel(skillFqn, false);
+        this.penalty = actor.system.physicalDM;
+    }
+
+    static DEFAULT_OPTIONS = {
+        tag: "form",
+        form: {
+            handler: MgT2eSkillApp.formHandler,
+            submitOnChange: false,
+            closeOnSubmit: false
+        },
+        position: {
+            width: 450
+        },
+        actions: {
+        },
+        window: {
+            title: "MGT2.SkillRoll",
+            resizable: true
+        }
+    }
+
+    static PARTS = {
+        form: {
+            template: "systems/mgt2e/templates/dialogs/skill-dialog.html"
+        },
+        footer: {
+            template: "templates/generic/form-footer.hbs"
+        }
+    }
+
+    async _prepareContext(options) {
+
+        const context = {
+            actor: this.actor,
+            skill: this.skillData,
+            spec: this.specData,
+            value: this.value,
+            skillText: this.skillText,
+            showCha: (this.actor && this.skillData && this.actor.type !== "creature"),
+            chaOnly: this.chaOnly,
+            characteristic: this.cha,
+            defaultDM: this.defaultDm,
+            target: this.target,
+            boonBane: this.boonBane,
+            description: this.skillOptions.description,
+            expert: this.expert,
+            cost: this.skillOptions.cost?this.skillOptions.cost:null,
+            buttons: [
+                { type: "submit", icon: "fa-solid fa-save", label: "Roll" }
+            ]
+        }
+        context.CHA_SELECT = {};
+        context.CHA_SELECT["-"] = "-";
+        if (this.actor?.system) {
+            for (let c in this.actor.system.characteristics) {
+                if (this.actor.system.characteristics[c].show) {
+                    context.CHA_SELECT[c] = c;
+                }
+            }
+        }
+
+        context.BOON_SELECT = {};
+        context.BOON_SELECT["normal"] = game.i18n.localize("MGT2.TravellerSheet.Normal");
+        context.BOON_SELECT["boon"] = game.i18n.localize("MGT2.TravellerSheet.Boon");
+        context.BOON_SELECT["bane"] = game.i18n.localize("MGT2.TravellerSheet.Bane");
+
+        context.MODE_SELECT = {};
+        context.MODE_SELECT["publicroll"] = game.i18n.localize("MGT2.Dialog.Public");
+        context.MODE_SELECT["gmroll"] = game.i18n.localize("MGT2.Dialog.Private");
+        context.MODE_SELECT["blindroll"] = game.i18n.localize("MGT2.Dialog.Blind");
+        context.MODE_SELECT["selfroll"] = game.i18n.localize("MGT2.Dialog.Self");
+
+        context.TARGET_SELECT = {};
+        for (let t=2; t <= 16; t += 2) {
+            context.TARGET_SELECT[t] = game.i18n.localize("MGT2.TaskDifficulty." + t) + ` (${t}+)`;
+        }
+        if (!context.TARGET_SELECT[this.target]) {
+            context.TARGET_SELECT[this.target] = this.target;
+        }
+
+        return context;
+    }
+
+    static async #addTargets() {
+        this.TARGETS = getTargetData(this.ATTACKER_TOKEN)
+        this.render();
+    }
+
+    /*
+     * @param partId
+     * @param context
+     * @returns {Promise<*>}
+     * @private
+     */
+    async _preparePartContext(partId, context) {
+        context.partId = `${this.id}-${partId}`;
+
+        return context;
+    }
+
+    _onRender(context, options) {
+        super._onRender(context, options);
+    }
+
+
+    // Despite being static, formHandler has access to `this`
+    static async formHandler(event, form, formData) {
+
+        //let customDM = parseInt(formData.object.DM);
+        console.log("Roll skill", formData.object.dm);
+
+        const dm = parseInt(formData.object.dm);
+        const cha = formData.object.characteristic || null;
+        const remember = formData.object.remember || false;
+
+        const rollType = formData.object.rolltype;
+        const rollMode = formData.object.rollmode;
+        const difficulty = parseInt(formData.object.difficulty) || 8;
+
+        if (this.actor) {
+            if (remember && this.skillId && this.actor.system.skills[this.skillId]) {
+                if (this.spec && this.actor.system.skills[this.skillId].specialities[this.specId]) {
+                    this.actor.system.skills[this.skillId].specialities[this.specId].default = cha;
+                } else {
+                    this.actor.system.skills[this.skillId].default = cha;
+                }
+                this.actor.update({"system.skills": this.actor.system.skills});
+            } else if (this.skillId) {
+                this.cha = this.actor.system.skills[this.skillId].default;
+            }
+        }
+        let options = {
+            "cha": cha,
+            "dm": parseInt(dm),
+            "rollType": rollType,
+            "difficulty": difficulty,
+            "description": this.skillOptions.description,
+            "success": this.skillOptions.success,
+            "failure": this.skillOptions.failure,
+            "cost": this.skillOptions.cost,
+            "rollEffects": this._collectRollEffects(),
+            "rollMode": rollMode
+        };
+        if (this.skillOptions.agent) {
+            options.agent = this.skillOptions.agent;
+            options.level = this.skillOptions.level;
+        }
+        if (this.skillOptions.expert) {
+            options.expert = this.skillOptions.expert;
+        }
+        await rollSkill(this.actor, this.skillFqn, options);
+        this.close();
+
+        return null;
+    }
+
+    /**
+     * Collect active effects that are relevant to the current roll, for display in the dialog.
+     * Returns an array of { name, typeLabel, summary } objects.
+     */
+    _collectRollEffects() {
+        if (!this.actor) return [];
+        const effects = [];
+        const cha = this.cha;
+        const skillPath = this.skillId ? `system.skills.${this.skillId}` : null;
+        const specPath = (this.skillId && this.specId)
+            ? `system.skills.${this.skillId}.specialities.${this.specId}`
+            : null;
+
+        for (const effect of this.actor.allApplicableEffects()) {
+            if (effect.disabled) continue;
+            const augmentType = effect.flags?.mgt2e?.augmentType ?? null;
+            const typeLabel = augmentType
+                ? game.i18n.localize("MGT2.Effects.Type." + augmentType)
+                : effect.name;
+
+            const relevantChanges = [];
+            for (const change of effect.changes) {
+                const key = change.key;
+                // Characteristic-based effects for the current cha
+                if (cha) {
+                    if (key === `system.characteristics.${cha}.augdm`) {
+                        const val = Number(change.value);
+                        relevantChanges.push({
+                            label: `MD ${val >= 0 ? "+" : ""}${val}`,
+                            target: game.i18n.localize("MGT2." + cha)
+                        });
+                        continue;
+                    }
+                    if (key === `system.characteristics.${cha}.augment`) {
+                        const val = Number(change.value);
+                        relevantChanges.push({
+                            label: `${game.i18n.localize("MGT2." + cha)} ${val >= 0 ? "+" : ""}${val}`,
+                            target: ""
+                        });
+                        continue;
+                    }
+                    if (key === `system.characteristics.${cha}.boon`
+                        || key === `system.characteristics.${cha}.bane`) {
+                        const isBoon = key.endsWith(".boon");
+                        relevantChanges.push({
+                            label: isBoon
+                                ? game.i18n.localize("MGT2.TravellerSheet.Boon")
+                                : game.i18n.localize("MGT2.TravellerSheet.Bane"),
+                            target: game.i18n.localize("MGT2." + cha)
+                        });
+                        continue;
+                    }
+                    if (key === `system.characteristics.${cha}.min`) {
+                        relevantChanges.push({
+                            label: `min ${change.value}`,
+                            target: game.i18n.localize("MGT2." + cha)
+                        });
+                        continue;
+                    }
+                }
+                // Skill-based effects for the current skill / spec
+                if (skillPath && key === `${skillPath}.augdm`) {
+                    const val = Number(change.value);
+                    relevantChanges.push({
+                        label: `MD ${val >= 0 ? "+" : ""}${val}`,
+                        target: skillLabel(this.skillData, this.skillId)
+                    });
+                    continue;
+                }
+                if (skillPath && key === `${skillPath}.augment`) {
+                    const val = Number(change.value);
+                    relevantChanges.push({
+                        label: `${val >= 0 ? "+" : ""}${val}`,
+                        target: skillLabel(this.skillData, this.skillId)
+                    });
+                    continue;
+                }
+                if (specPath && key === `${specPath}.augdm`) {
+                    const val = Number(change.value);
+                    const specLabel = skillLabel(this.skillData, this.skillId)
+                        + " (" + skillLabel(this.specData, this.specId) + ")";
+                    relevantChanges.push({ label: `MD ${val >= 0 ? "+" : ""}${val}`, target: specLabel });
+                    continue;
+                }
+                if (specPath && key === `${specPath}.augment`) {
+                    const val = Number(change.value);
+                    const specLabel = skillLabel(this.skillData, this.skillId)
+                        + " (" + skillLabel(this.specData, this.specId) + ")";
+                    relevantChanges.push({ label: `${val >= 0 ? "+" : ""}${val}`, target: specLabel });
+                    continue;
+                }
+                // Misc DM (global bonus to all rolls)
+                if (key.startsWith("system.modifiers.") && key.endsWith(".effect")) {
+                    const val = Number(change.value);
+                    if (val !== 0) {
+                        relevantChanges.push({ label: `DM ${val >= 0 ? "+" : ""}${val}`, target: "" });
+                    }
+                    continue;
+                }
+            }
+
+            if (relevantChanges.length > 0) {
+                for (const c of relevantChanges) {
+                    effects.push({
+                        name: effect.name,
+                        typeLabel,
+                        label: c.label,
+                        target: c.target
+                    });
+                }
+            }
+        }
+        return effects;
+    }
+
+
+    // Despite being static, action methods have access to `this`
+    static selectTargetAction(event, target) {
+        // Do nothing. We should already have a target by this point.
+    }
+
+    rollAttack(customDM, rangeDM) {
+
+        this.close();
+    }
+
+}
+

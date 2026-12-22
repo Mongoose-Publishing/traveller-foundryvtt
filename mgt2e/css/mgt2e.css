@@ -280,6 +280,22 @@ select.attacker-select {
   background-color: var(--mongoose-blue);
 }
 
+ h3.skill-dialog-title select.skillDialogCha {
+   display: inline-block;
+   width: 4em;
+}
+ .mgt2e .skillDialogLabel {
+   background-color: var(--mongoose-orange);
+   color: black;
+   font-size: larger;
+   width: 100%;
+   display: block;
+ }
+
+.mgt2e .skillDialogDM {
+   width: 100%;
+}
+
 prose-mirror {
   min-height: 300px;
 }
