@@ -121,6 +121,19 @@ MGT2.ALPHABET = [ "Alfa", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf"
 
 MGT2.DEFAULT_ITEM_ICON = "systems/mgt2e/icons/items/item.svg";
 
+MGT2.TIMEFRAMES = {
+    1: { increment: "oneSecond", roll: "1D6", units: "Seconds" },
+    2: { increment: "oneRound", roll: "1D6", units: "Rounds" },
+    3: { increment: "tenSeconds", roll: "1D6 * 10", units: "Seconds" },
+    4: { increment: "oneMinute", roll: "1D6", units: "Minutes" },
+    5: { increment: "tenMinutes", roll: "1D6 * 10", units: "Minutes" },
+    6: { increment: "oneHour", roll: "1D6", units: "Hours" },
+    7: { increment: "fourHours", roll: "1D6 * 4", units: "Hours" },
+    8: { increment: "tenHours", roll: "1D6 * 10", units: "Hours" },
+    9: { increment: "oneDay", roll: "1D6", units: "Days" },
+    10: { increment: "fourDays", roll: "1D6 * 4", units: "Days" },
+};
+
 MGT2.SHIP_HARDWARE = {
     "j-drive": {
         "cost": 1.5,

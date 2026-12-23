@@ -55,6 +55,12 @@
                         <label for="system.cost" class="resource-label">{{localize "MGT2.Item.Cost"}}</label>
                         <input type="text" name="system.cost" value="{{system.cost}}" data-dtype="Number"/>
                     </div>
+                    <div class="resource grid-span-3">
+                        <label>
+                            <input type="checkbox" name="system.optionalAugment" {{checked system.optionalAugment}} data-dtype="Boolean"/>
+                            {{localize "MGT2.Item.OptionalAugment"}}
+                        </label>
+                    </div>
                 </div>
             </div>
 

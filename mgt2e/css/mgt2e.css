@@ -280,9 +280,14 @@ select.attacker-select {
   background-color: var(--mongoose-blue);
 }
 
+h3.skill-dialog-title {
+  color: var(--mongoose-orange);
+}
+
  h3.skill-dialog-title select.skillDialogCha {
    display: inline-block;
    width: 4em;
+   color: var(--mongoose-orange);
 }
  .mgt2e .skillDialogLabel {
    background-color: var(--mongoose-orange);

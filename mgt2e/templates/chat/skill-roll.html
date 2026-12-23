@@ -56,6 +56,10 @@
             </p>
         {{/each}}
 
+        {{#if time}}
+            <p>Time Taken: {{time}}</p>
+        {{/if}}
+
         {{#if success}}
             <div class="skill-success">{{{success}}}</div>
         {{else if failure}}

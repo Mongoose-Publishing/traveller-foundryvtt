@@ -96,6 +96,13 @@
             <input class="skillDialogDM" name="dm" type="Number" data-dtype="Number" value="{{defaultDM}}"/>
         </div>
 
+        <div class="skill-time">
+            <label for="time" class="skillDialogLabel">{{localize "MGT2.Dialog.TimeFrame"}}</label>
+            <select class="skillDialogTime" name="time">
+                {{selectOptions TIME_SELECT}}
+            </select>
+        </div>
+
         {{#if cost}}
             <div class="skill-cost">
                 <label for="cost" class="skillDialogLabel">{{localize "MGT2.Dialog.SkillCost" cha=characteristic}}</label>

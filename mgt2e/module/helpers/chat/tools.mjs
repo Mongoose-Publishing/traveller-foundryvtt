@@ -351,6 +351,7 @@ Tools.requestedSkillCheck = async function(skillFqn, skillOptions) {
         "failure": skillOptions.failure,
         "cost": skillOptions.cost,
         "dm": skillOptions.dm,
+        "time": skillOptions.time,
         "quick": skillOptions.quick?skillOptions.quick:false,
         "rollType": skillOptions.rollType?skillOptions.rollType:"standard",
         "rollMode": skillOptions.rollMode?skillOptions.rollMode:game.settings.get("core", "rollMode")

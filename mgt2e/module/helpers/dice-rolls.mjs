@@ -1376,14 +1376,6 @@ export async function rollSkill(actor, skill, options) {
         }
         text += "</div></div>";
 
-        /*
-        roll.toMessage({
-            speaker: ChatMessage.getSpeaker({actor: actor}),
-            flavor: text,
-            rollMode: game.settings.get("core", "rollMode")
-        });
-        */
-
         if (options.dm > 0) {
             title += ` + ${options.dm}`;
         } else if (options.dm < 0) {
@@ -1394,6 +1386,14 @@ export async function rollSkill(actor, skill, options) {
             skillFqn = skill.id;
             if (speciality) {
                 skillFqn = `${skillFqn}.${speciality.id}`;
+            }
+        }
+        let timeTaken = null;
+        if ((parseInt(options.time)||0) > 0) {
+            const timeData = MGT2.TIMEFRAMES[options.time] || null;
+            if (timeData) {
+                const timeRoll = await new Roll(timeData.roll, null).evaluate();
+                timeTaken = `${timeRoll.total} ${game.i18n.localize("MGT2.Time." + timeData.units)}`;
             }
         }
         let contentData = {
@@ -1416,6 +1416,9 @@ export async function rollSkill(actor, skill, options) {
             failure: (bestEffect >= 0)?null:options.failure,
             useChatIcons: game.settings.get("mgt2e", "useChatIcons"),
             options: JSON.stringify(options)
+        }
+        if (timeTaken) {
+            contentData.time = timeTaken;
         }
 
         const html = await foundry.applications.handlebars.renderTemplate("systems/mgt2e/templates/chat/skill-roll.html", contentData);

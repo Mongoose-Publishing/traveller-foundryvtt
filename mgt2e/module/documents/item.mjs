@@ -21,6 +21,9 @@ export class MgT2Item extends Item {
     static EFFECT = "EFFECT";
 
     isActive() {
+        if (this.system.optionalAugment) {
+            return false;
+        }
         return ["equipped", "ACTIVE", "BODY", "EFFECT", "RUNNING"].includes(this.system.status);
     }
 

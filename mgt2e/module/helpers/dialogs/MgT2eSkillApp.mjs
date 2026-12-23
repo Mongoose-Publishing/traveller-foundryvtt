@@ -168,7 +168,37 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         }
     }
 
+    _findItems() {
+        if (!this.actor) {
+            return null;
+        }
+        const optional = {
+            expertSystems: [],
+            bonuses: []
+        };
+        for (const item of this.actor.items) {
+            if (["equipped", "body"].includes(item.system.status) && item.system.computer?.software) {
+                for (const id of item.system.computer.software) {
+                    const sw = this.actor.items.get(id);
+                    if (sw.system.software?.skill === this.skillFqn) {
+                        optional.expertSystems.push(sw);
+                    }
+                }
+            } else if (["equipped", "BODY"].includes(item.system.status) && item.system.optionalAugment) {
+                console.log(item);
+            }
+        }
+        return optional;
+    }
+
     async _prepareContext(options) {
+        // Work out dialog title.
+        options.window.title = this.skillText;
+        if (this.actor) {
+            options.window.title = `${this.actor.name} (${this.skillText})`;
+        }
+
+        this._findItems();
 
         const context = {
             actor: this.actor,
@@ -218,6 +248,22 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             context.TARGET_SELECT[this.target] = this.target;
         }
 
+        context.TIME_SELECT = {};
+        this.time = parseInt(this.skillOptions.time) || 0;
+        context.TIME_SELECT[""] = "-";
+        context.TIME_SELECT["faster"] = game.i18n.localize("MGT2.Base.Faster");
+        context.TIME_SELECT["slower"] = game.i18n.localize("MGT2.Base.Slower");
+        if (this.time > 0 && this.time <= 9) {
+            context.TIME_SELECT[""] = game.i18n.localize("MGT2.Time." + MGT2.TIMEFRAMES[this.time].increment);
+            if (this.time > 1) {
+                context.TIME_SELECT["faster"] += " " + game.i18n.localize("MGT2.Time." + MGT2.TIMEFRAMES[this.time - 1].increment);
+            }
+            if (this.time < 9) {
+                context.TIME_SELECT["slower"] += " " + game.i18n.localize("MGT2.Time." + MGT2.TIMEFRAMES[this.time + 1].increment);
+            }
+        } else {
+        }
+
         return context;
     }
 
@@ -249,13 +295,26 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         //let customDM = parseInt(formData.object.DM);
         console.log("Roll skill", formData.object.dm);
 
-        const dm = parseInt(formData.object.dm);
+        let dm = parseInt(formData.object.dm);
         const cha = formData.object.characteristic || null;
         const remember = formData.object.remember || false;
 
         const rollType = formData.object.rolltype;
         const rollMode = formData.object.rollmode;
         const difficulty = parseInt(formData.object.difficulty) || 8;
+
+        let time = this.time;
+
+        if (formData.object.cost !== undefined) {
+            this.skillOptions.cost = parseInt(formData.object.cost) || 0;
+        }
+        if (formData.object.time === "faster") {
+            dm -= 2;
+            time = Math.max(0, time - 1);
+        } else if (formData.object.time === "slower") {
+            dm += 2;
+            time = Math.min(10, time + 1);
+        }
 
         if (this.actor) {
             if (remember && this.skillId && this.actor.system.skills[this.skillId]) {
@@ -278,6 +337,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             "success": this.skillOptions.success,
             "failure": this.skillOptions.failure,
             "cost": this.skillOptions.cost,
+            "time": time,
             "rollEffects": this._collectRollEffects(),
             "rollMode": rollMode
         };

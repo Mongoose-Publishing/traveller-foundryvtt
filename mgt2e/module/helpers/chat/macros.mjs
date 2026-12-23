@@ -455,6 +455,7 @@ MgT2eMacros.skillCheck = async function(args, ask) {
             "description": args.text,
             "success": args.success,
             "failure": args.failure,
+            "time": args.time,
             "cost": args.cost?args.cost:0
         }
         if (args.mode) {
@@ -494,6 +495,7 @@ MgT2eMacros.skillCheck = async function(args, ask) {
             "description": args.text,
             "success": args.success,
             "failure": args.failure,
+            "time": args.time,
             "cost": args.cost?args.cost:0
         }
         if (args.mode) {
