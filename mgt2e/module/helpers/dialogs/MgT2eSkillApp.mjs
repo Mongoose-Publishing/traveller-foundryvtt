@@ -176,6 +176,8 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             expertSystems: [],
             bonuses: []
         };
+        let index = 0;
+        const effectFqn = "system.skills." + this.skillFqn.replaceAll(/\./g, ".specialities.");
         for (const item of this.actor.items) {
             if (["equipped", "body"].includes(item.system.status) && item.system.computer?.software) {
                 for (const id of item.system.computer.software) {
@@ -185,7 +187,17 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                     }
                 }
             } else if (["equipped", "BODY"].includes(item.system.status) && item.system.optionalAugment) {
-                console.log(item);
+                if (item.effects) {
+                    for (const e of item.effects) {
+                        for (const c of e.changes) {
+                            if (c.key.startsWith(effectFqn)) {
+                                if (c.key.endsWith(".augdm") || c.key.endsWith("augment")) {
+                                    optional.bonuses.push({id: index++, name: item.name, value: c.value})
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
         return optional;
@@ -198,7 +210,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             options.window.title = `${this.actor.name} (${this.skillText})`;
         }
 
-        this._findItems();
+        this.ITEMS = this._findItems();
 
         const context = {
             actor: this.actor,
@@ -219,6 +231,13 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 { type: "submit", icon: "fa-solid fa-save", label: "Roll" }
             ]
         }
+        // Optional item effects
+        context.OPTIONAL_BONUSES = [];
+        for (const b of this.ITEMS.bonuses) {
+            context.OPTIONAL_BONUSES.push(b);
+        }
+
+
         context.CHA_SELECT = {};
         context.CHA_SELECT["-"] = "-";
         if (this.actor?.system) {
@@ -315,6 +334,14 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             dm += 2;
             time = Math.min(10, time + 1);
         }
+
+        console.log(formData.object);
+        for (const b of this.ITEMS.bonuses) {
+            if (formData.object["bonus_" + b.id]) {
+                dm += parseInt(b.value);
+            }
+        }
+
 
         if (this.actor) {
             if (remember && this.skillId && this.actor.system.skills[this.skillId]) {

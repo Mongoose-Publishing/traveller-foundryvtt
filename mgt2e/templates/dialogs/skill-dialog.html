@@ -69,6 +69,18 @@
         </div>
     {{/if}}
 
+    {{#if OPTIONAL_BONUSES}}
+        <h4>{{localize "MGT2.Dialog.OptionalBonuses"}}</h4>
+        <div class="grid grid-2col">
+            {{#each OPTIONAL_BONUSES }}
+                <label>
+                    <input type="checkbox" name="bonus_{{id}}"/>
+                    {{name}} ({{dm value}})
+                </label>
+            {{/each}}
+        </div>
+    {{/if}}
+
     <div class="grid grid-2col">
         <div class="skill-boon">
             <label for="rollmode" class="skillDialogLabel">{{localize "MGT2.Dialog.RollMode"}}</label>
