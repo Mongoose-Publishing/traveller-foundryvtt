@@ -1912,6 +1912,7 @@
   "MGT2.Source": "Source",
   "MGT2.Target": "Target",
   "MGT2.DM": "DM",
+  "MGT2.Interval": "Interval",
   "MGT2.SkillDM": "Skill DM",
   "MGT2.Cost": "{cha} Cost",
   "MGT2.Damage": "Damage",

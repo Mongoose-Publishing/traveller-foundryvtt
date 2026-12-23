@@ -156,6 +156,13 @@ export class MgT2ItemSheet extends foundry.appv1.sheets.ItemSheet {
             }
         }
 
+        context.TIME_SELECT = {
+            "0": "-"
+        }
+        for (let t= 1; t <= 9; t++) {
+            context.TIME_SELECT[t] = game.i18n.localize("MGT2.Time." + MGT2.TIMEFRAMES[t].increment);
+        }
+
         context.PSI_REACH_SELECT = {
             "": "-"
         }
@@ -1660,7 +1667,8 @@ export class MgT2ItemSheet extends foundry.appv1.sheets.ItemSheet {
                     difficulty: action.target,
                     cost: action.cost,
                     dm: parseInt(action.dm) || 0,
-                    description: description
+                    description: description,
+                    time: parseInt(action.time) || 0
                 }
                 game.mgt2e.rollSkillMacro(action.skill, options);
             } else {

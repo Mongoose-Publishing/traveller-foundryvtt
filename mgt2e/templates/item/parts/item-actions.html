@@ -31,6 +31,12 @@
                     <input class="writable" type="number" name="system.skillActions.{{id}}.dm"
                            value="{{action.dm}}"/>
                 </div>
+                <div class="grid-span-3 skill-action flec-group-left">
+                    <b>{{localize "MGT2.Interval"}}</b>
+                    <select class="writable" name="system.skillActions.{{id}}.time">
+                        {{selectOptions ../TIME_SELECT selected=action.time}}
+                    </select>
+                </div>
                 {{#if action.cha}}
                     <div class="grid-span-2 skill-action flex-group-center">
                         <b>{{localize "MGT2.Cost" cha=action.cha}}</b>
@@ -48,20 +54,13 @@
                             <input name="system.skillActions.{{id}}.text" class="writable"
                                    value="{{action.text}}"/>
                         </div>
-                    {{else}}
-                        <div class="skill-action grid-span-6">
-                            <b>{{localize "MGT2.Item.ActionText"}}:</b>
-                            <input name="system.skillActions.{{id}}.text" class="writable"
-                                   value="{{action.text}}"/>
-                        </div>
                     {{/if}}
-                {{else}}
-                    <div class="skill-action grid-span-8">
-                        <b>{{localize "MGT2.Item.ActionText"}}:</b>
-                        <input name="system.skillActions.{{id}}.text" class="writable"
-                               value="{{action.text}}"/>
-                    </div>
                 {{/if}}
+                <div class="skill-action grid-span-12">
+                    <b>{{localize "MGT2.Item.ActionText"}}:</b>
+                    <input name="system.skillActions.{{id}}.text" class="writable"
+                           value="{{action.text}}"/>
+                </div>
                 <hr class="grid-span-12"/>
             {{/each}}
         </div>
