@@ -516,6 +516,69 @@ MgT2eMacros.skillCheck = async function(args, ask) {
     }
 };
 
+MgT2eMacros.healCha = function(actor, cha, healing) {
+    const dmg = actor.system.damage;
+    if (healing > dmg[cha].value) {
+        healing -= dmg[cha].value;
+        dmg[cha].value = 0;
+    } else {
+        dmg[cha].value -= healing;
+        healing = 0;
+    }
+
+    return healing;
+}
+
+MgT2eMacros.heal = async function(args) {
+    const dice = args.dice || "1D6";
+    const cha = args.cha || null;
+
+    const roll = await new Roll(dice).evaluate();
+    for (let actor of Tools.getSelectedOwned(args.actor)) {
+        let healing = roll.total;
+        if (actor.type === "creature") {
+            if (actor.system.hits) {
+                await actor.update({"system.hits.damage": Math.max(0, actor.system.hits.damage - healing)});
+            }
+            if (actor.system.hits.damage === 0) {
+                ChatMessage.create({
+                    speaker: ChatMessage.getSpeaker({ actor: actor }),
+                    content: game.i18n.format("MGT2.Chat.Heal.FullyHealed", { name: actor.name }),
+                });
+            } else {
+                ChatMessage.create({
+                    speaker: ChatMessage.getSpeaker({ actor: actor }),
+                    content: game.i18n.format("MGT2.Chat.Heal.IsHealed", { name: actor.name, healing: healing }),
+                });
+            }
+        } else if (["traveller", "npc"].includes(actor.type)) {
+            if (cha) {
+                if (actor.system.damage[cha]) {
+                    actor.system.damage[cha].value = Math.max(0, actor.system.damage[cha].value - healing);
+                }
+                ChatMessage.create({
+                    speaker: ChatMessage.getSpeaker({ actor: actor }),
+                    content: game.i18n.format("MGT2.Chat.Heal.ChaHealed", { name: actor.name, cha: cha, healing: healing }),
+                });
+            } else {
+                healing = MgT2eMacros.healCha(actor, "END", healing);
+                if (actor.system.damage["DEX"].value > actor.system.damage["STR"].value) {
+                    MgT2eMacros.healCha(actor, "DEX", healing);
+                    MgT2eMacros.healCha(actor, "STR", healing);
+                } else {
+                    MgT2eMacros.healCha(actor, "STR", healing);
+                    MgT2eMacros.healCha(actor, "DEX", healing);
+                    ChatMessage.create({
+                        speaker: ChatMessage.getSpeaker({ actor: actor }),
+                        content: game.i18n.format("MGT2.Chat.Heal.IsHealed", { name: actor.name, healing: healing }),
+                    });
+                }
+            }
+            await actor.update({"system.damage": actor.system.damage});
+        }
+    }
+}
+
 MgT2eMacros.damage = async function(args) {
     let dice = args.dice;
     let text = args.text;

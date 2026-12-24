@@ -177,6 +177,10 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             bonuses: []
         };
         let index = 0;
+        if (!this.skillFqn) {
+            // Only works with skills for now.
+            return optional;
+        }
         const effectFqn = "system.skills." + this.skillFqn.replaceAll(/\./g, ".specialities.");
         for (const item of this.actor.items) {
             if (["equipped", "body"].includes(item.system.status) && item.system.computer?.software) {
