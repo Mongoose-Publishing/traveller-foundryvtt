@@ -7,6 +7,7 @@
  */
 
 import {MGT2} from "./config.mjs";
+import {getRangeBandDistance, renderWeaponRangeTable} from "./utils/range-utils.mjs";
 
 const { renderTemplate } = foundry.applications.handlebars;
 const TextEditor = foundry.applications.ux.TextEditor;
@@ -161,23 +162,7 @@ export async function rollAttack(actor, weapon, attackOptions) {
     let rangeDistance = baseRange;
     let rangeUnit = "m";
     if (attackOptions.rangeDM !== undefined && attackOptions.rangeDM !== null && !attackOptions.isParry) {
-        switch (attackOptions.rangeDM) {
-            case +1:
-                rangeBand = "Short";
-                rangeDistance = parseInt(rangeDistance / 4);
-                break;
-            case 0:
-                rangeBand = "Medium";
-                break;
-            case -2:
-                rangeBand = "Long";
-                rangeDistance = parseInt(rangeDistance * 2);
-                break;
-            case -4:
-                rangeBand = "Extreme";
-                rangeDistance = parseInt(rangeDistance * 4);
-                break;
-        }
+        ({band: rangeBand, distance: rangeDistance} = getRangeBandDistance(baseRange, attackOptions.rangeDM));
         if (weapon.system.weapon.scale === "vehicle") {
             rangeUnit = "km";
         }
@@ -617,17 +602,7 @@ export async function rollAttack(actor, weapon, attackOptions) {
     }
 
     if (!rangeBand && baseRange > 0) {
-        let shortRange = parseInt(baseRange / 4);
-        let longRange = parseInt(baseRange * 2);
-        let extremeRange = parseInt(baseRange * 4);
-        let unit = "m";
-        if (weapon.system.weapon.scale === "vehicle") {
-            unit = "km";
-        }
-
-        content += `<table><tr><th>${game.i18n.localize("MGT2.Attack.short")} (+1)</th><th>${game.i18n.localize("MGT2.Attack.medium")}</th><th>${game.i18n.localize("MGT2.Attack.long")} (-2)</th><th>${game.i18n.localize("MGT2.Attack.extreme")} (-4)</th></tr>`;
-        content += `<tr><td>${shortRange}${unit}</td><td>${baseRange}${unit}</td><td>${longRange}${unit}</td><td>${extremeRange}${unit}</td></tr>`;
-        content += "</table>";
+        content += renderWeaponRangeTable(weapon.system.weapon, key => game.i18n.localize(key));
     }
 
     if (weapon && weapon.system.notes && weapon.system.notes.length > 0) {
