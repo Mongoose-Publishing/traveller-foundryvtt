@@ -702,6 +702,7 @@
   "MGT2.Vehicle.Sheet.ArmourValueText": "Total armour added by armour",
   "MGT2.Vehicle.Sheet.ArmourToAssign": "Armour to assign",
   "MGT2.Vehicle.Sheet.Size.": "Size",
+  "MGT2.Vehicle.Sheet.FuelRemaining": "Fuel Remaining (km)",
 
   "MGT2.Vehicle.ComfortLevel.intolerable": "Intolerable",
   "MGT2.Vehicle.ComfortLevel.uncomfortable": "Uncomfortable Seating",
@@ -713,6 +714,18 @@
   "MGT2.Vehicle.ComfortLevel.goodComfort": "Good Comfort",
   "MGT2.Vehicle.ComfortLevel.excellentComfort": "Excellent Comfort",
   "MGT2.Vehicle.ComfortLevel.luxuryComfort": "Luxury Comfort",
+
+  "MGT2.Vehicle.Critical.speed": "Speed",
+  "MGT2.Vehicle.Critical.agility": "Agility",
+  "MGT2.Vehicle.Critical.fuel": "Fuel",
+  "MGT2.Vehicle.Critical.power": "Power",
+  "MGT2.Vehicle.Critical.armour": "Armour",
+  "MGT2.Vehicle.Critical.hull": "Hull",
+  "MGT2.Vehicle.Critical.weapon": "Weapon",
+  "MGT2.Vehicle.Critical.cargo": "Cargo",
+  "MGT2.Vehicle.Critical.occupants": "Occupants",
+  "MGT2.Vehicle.Critical.equipment": "Equipment",
+  "MGT2.Vehicle.Critical.operator": "Operator",
 
 
   "MGT2.TravellerSheet.SizeClass.small": "Small",

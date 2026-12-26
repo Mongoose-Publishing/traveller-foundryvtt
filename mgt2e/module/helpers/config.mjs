@@ -985,8 +985,8 @@ MGT2.VEHICLE_CRITICALS = {
         { "agility": "1D3" },
         { "agility": "1D6" },
         { "steeringDisabled": true },
-        { "speedBand": "0", "severity": "1" },
-        { "speedBand": "0", "severity": "1D6" }
+        { "speedBand": "0", "severity": "1", "steeringDisabled": true },
+        { "speedBand": "0", "severity": "1D6", "steeringDisabled": true }
     ],
     "fuel": [
         { "leak": "2D6" },

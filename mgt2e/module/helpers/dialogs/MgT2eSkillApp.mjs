@@ -169,15 +169,12 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     _findItems() {
-        if (!this.actor) {
-            return null;
-        }
         const optional = {
             expertSystems: [],
             bonuses: []
         };
         let index = 0;
-        if (!this.skillFqn) {
+        if (!this.skillFqn || !this.actor) {
             // Only works with skills for now.
             return optional;
         }
@@ -240,7 +237,6 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         for (const b of this.ITEMS.bonuses) {
             context.OPTIONAL_BONUSES.push(b);
         }
-
 
         context.CHA_SELECT = {};
         context.CHA_SELECT["-"] = "-";
