@@ -409,14 +409,14 @@ export class MgT2eAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
             this.attackOptions.autoOption = "full";
         }
         // Lose aiming bonus (if any) after shooting.
-        this.actor.setAimingEffect(0);
+        if (this.actor) this.actor.setAimingEffect(0);
 
         // There won't always be a currentTarget. There might not even be a scene.
         if (this.currentTarget) {
             if (this.currentTarget.laserSightDM) {
                 this.attackOptions.laserSightDM = this.currentTarget.laserSightDM;
             }
-            if (this.currentTarget?.dodgeDM) {
+            if (this.currentTarget?.dodgeDM && !hasTrait(this.attackOptions.traits, "blast")) {
                 this.attackOptions.dodgeDM = this.currentTarget.dodgeDM;
                 // Remove dodge from the target being attacked.
                 this.currentTarget.token.actor.setDodgeEffect(0);
