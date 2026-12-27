@@ -58,30 +58,40 @@ export function getTargetData(attackerToken) {
         // No targets selected, so just list everything in line of sight.
         const visionSource = attackerToken.vision;
         if (!visionSource?.active) {
-            //targets = canvas.tokens.placeables;
             targets = canvas.tokens.placeables.filter(t => {
                 if (t.id === attackerToken.id) return false;
                 return t.visible;
             });
         } else {
+            console.log("Vision source active");
             const detectionModes = attackerToken.document?.detectionModes
-                    ?? attackerToken.actor?.system?.detectionModes
-                    ?? [];
+                ?? attackerToken.actor?.system?.detectionModes
+                ?? [];
 
+            const visionSource = attackerToken.vision;
+            if (!visionSource || typeof visionSource.elevation !== "number") {
+                console.warn("Invalid vision Source:", visionSource);
+            }
             targets = canvas.tokens.placeables.filter(t => {
                 if (t.id === attackerToken.id) return false;
 
-                const tests = t.visibilityTests ?? [
-                    { point: t.center, los: new Map() }
+                const tests = [
+                    {
+                        point: {
+                            x: t.center.x,
+                            y: t.center.y,
+                            elevation: t.document.elevation ?? 0
+                        },
+                        level: t.level?? canvas.scene?.levels?.get(t.document.level) ?? visionSource.level,
+                        los: new Map() }
                 ];
                 try {
-                    return detectionModes.some(mode => {
+                    return Object.entries(detectionModes).some(([ key, mode ]) => {
                         if (!mode.enabled) return false;
 
-                        const detectionMode = CONFIG.Canvas.detectionModes[mode.id];
+                        const modeId = mode.id ?? key;
+                        const detectionMode = CONFIG.Canvas.detectionModes[modeId];
                         if (!detectionMode) return false;
-
-                        // Safely execute testVisibility with guaranteed valid visionSource
                         return detectionMode.testVisibility(visionSource, mode, { object: t, tests });
                     });
                 } catch (e) {
