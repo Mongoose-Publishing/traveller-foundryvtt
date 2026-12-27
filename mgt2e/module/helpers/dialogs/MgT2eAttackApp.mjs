@@ -2,6 +2,7 @@ import {MgT2Item} from "../../documents/item.mjs";
 import {Tools} from "../chat/tools.mjs";
 import {getTraitValue, hasTrait, rollAttack, rollSpaceAttack} from "../dice-rolls.mjs";
 import {getAttackerTokens, getTargetData} from "../utils/combat-utils.mjs";
+import {getWeaponRangeBands} from "../utils/range-utils.mjs";
 import {MGT2} from "../config.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
 
@@ -77,26 +78,29 @@ export class MgT2eAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     _getRawRangeDM(target) {
-        if (target.distance <= this.range.short) {
+        const distance = target.distanceMetres ?? target.distance;
+        if (distance <= this.range.short) {
             return 1;
-        } else if (target.distance <= this.range.medium) {
+        } else if (distance <= this.range.medium) {
             return 0;
-        } else if (target.distance <= this.range.long) {
+        } else if (distance <= this.range.long) {
             return -2;
-        } else if (target.distance <= this.range.extreme) {
+        } else if (distance <= this.range.extreme) {
             return -4;
         }
         return -99;
     }
 
     _getRangeDM(target) {
+        if (!target) return -99;
+        const distance = target.distanceMetres ?? target.distance;
         // Out of range.
-        if (target.distance > this.range.extreme) {
+        if (distance > this.range.extreme) {
             target.rangeText = game.i18n.localize("MGT2.AttackDialog.OutOfRange");
             return -99;
         }
         // If not aiming with a scope, any range beyond 100m is extreme.
-        if (target.distance >= 100 && this.shotType !== "aimed") {
+        if (distance >= 100 && this.shotType !== "aimed") {
             if (!hasTrait(this.weaponItem.system.weapon.traits, "scope")) {
                 target.rangeText = game.i18n.localize("MGT2.AttackDialog.NoScope");
                 return -4;
@@ -104,7 +108,7 @@ export class MgT2eAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
         }
         let bonus = 0;
         target.rangeText = "";
-        if (target.distance < 50 && hasTrait(this.weaponItem.system.weapon.traits, "laserSight")) {
+        if (distance < 50 && hasTrait(this.weaponItem.system.weapon.traits, "laserSight")) {
             target.rangeText = game.i18n.localize("MGT2.AttackDialog.LaserSight");
             target.laserSightDM = 1;
             bonus = 1;
@@ -115,16 +119,16 @@ export class MgT2eAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
             target.aimDM = null;
         }
 
-        if (target.distance <= this.range.short) {
+        if (distance <= this.range.short) {
             target.rangeText += game.i18n.localize("MGT2.Attack.short")
             return bonus + 1;
-        } else if (target.distance <= this.range.medium) {
+        } else if (distance <= this.range.medium) {
             target.rangeText += game.i18n.localize("MGT2.Attack.medium")
             return bonus + 0;
-        } else if (target.distance <= this.range.long) {
+        } else if (distance <= this.range.long) {
             target.rangeText += game.i18n.localize("MGT2.Attack.long")
             return bonus - 2;
-        } else if (target.distance <= this.range.extreme) {
+        } else if (distance <= this.range.extreme) {
             target.rangeText += game.i18n.localize("MGT2.Attack.extreme")
             return bonus - 4;
         }
@@ -181,19 +185,16 @@ export class MgT2eAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 { type: "submit", icon: "fa-solid fa-save", label: "Attack" }
             ]
         }
-        let range = parseInt(this.weaponItem.system.weapon.range)||0;
-        if (this.weaponItem.system.weapon.scale === "vehicle") {
-            range *= 1000;
-        } else if (this.weaponItem.system.weapon.scale === "spacecraft") {
-            // TODO: This is just a quick hack. Assume weapon is fighter scale, so 1km.
-            range = 1000;
+        const bands = getWeaponRangeBands(this.weaponItem.system.weapon.range, this.weaponItem.system.weapon.scale);
+        this.range = bands.metres;
+        let displayRanges = bands.display;
+        context.rangeUnit = bands.unit;
+        if (this.weaponItem.system.weapon.scale === "spacecraft") {
+            // Preserve the existing fighter-scale approximation.
+            const range = 1000;
+            this.range = {short: range / 4, medium: range, long: range * 2, extreme: range * 4};
+            displayRanges = this.range;
             context.rangeUnit = "km";
-        }
-        this.range = {
-            short: range / 4,
-            medium: range,
-            long: range * 2,
-            extreme: range * 4
         }
 
         context.customDM = parseInt(this.attackOptions.dm) || 0;
@@ -203,14 +204,15 @@ export class MgT2eAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
         context.ROLLTYPE_SELECT["boon"] = game.i18n.localize("MGT2.TravellerSheet.Boon");
         context.ROLLTYPE_SELECT["bane"] = game.i18n.localize("MGT2.TravellerSheet.Bane");
 
+        const formatRange = new Intl.NumberFormat(undefined, {maximumFractionDigits: 12});
         context.RANGE_SELECT = {};
         if (this.isMelee) {
             context.RANGE_SELECT["+0"] = "Melee";
         } else {
-            context.RANGE_SELECT["+1"] = `${game.i18n.localize("MGT2.Attack.short")} (${new Intl.NumberFormat().format(this.range.short)}${context.rangeUnit}, +1)`;
-            context.RANGE_SELECT["+0"] = `${game.i18n.localize("MGT2.Attack.medium")} (${new Intl.NumberFormat().format(this.range.medium)}${context.rangeUnit}, +0)`;
-            context.RANGE_SELECT["-2"] = `${game.i18n.localize("MGT2.Attack.long")} (${new Intl.NumberFormat().format(this.range.long)}${context.rangeUnit}, -2)`;
-            context.RANGE_SELECT["-4"] = `${game.i18n.localize("MGT2.Attack.extreme")} (${new Intl.NumberFormat().format(this.range.extreme)}${context.rangeUnit}, -4)`;
+            context.RANGE_SELECT["+1"] = `${game.i18n.localize("MGT2.Attack.short")} (${formatRange.format(displayRanges.short)}${context.rangeUnit}, +1)`;
+            context.RANGE_SELECT["+0"] = `${game.i18n.localize("MGT2.Attack.medium")} (${formatRange.format(displayRanges.medium)}${context.rangeUnit}, +0)`;
+            context.RANGE_SELECT["-2"] = `${game.i18n.localize("MGT2.Attack.long")} (${formatRange.format(displayRanges.long)}${context.rangeUnit}, -2)`;
+            context.RANGE_SELECT["-4"] = `${game.i18n.localize("MGT2.Attack.extreme")} (${formatRange.format(displayRanges.extreme)}${context.rangeUnit}, -4)`;
         }
         context.RANGE_SELECTED = "+1";
         if (this.currentTarget) {
@@ -265,7 +267,7 @@ export class MgT2eAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
                     text += ` - ${game.i18n.localize("MGT2.Vehicle.Face." + t.facing)}`;
                 }
                 if (this.isMelee) {
-                    if (t.distance < 6) {
+                    if ((t.distanceMetres ?? t.distance) < 6) {
                         context.TARGET_SELECT[t.token.document._id] = text;
                     }
                 } else {
