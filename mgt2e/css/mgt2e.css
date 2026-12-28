@@ -289,6 +289,12 @@ h3.skill-dialog-title {
    width: 4em;
    color: var(--mongoose-orange);
 }
+ .skill-dialog .skill-edit-button {
+   float: right;
+   display: inline-block;
+   font-size: smaller;
+ }
+
  .mgt2e .skillDialogLabel {
    background-color: var(--mongoose-orange);
    color: black;

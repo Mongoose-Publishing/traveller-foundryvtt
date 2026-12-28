@@ -1887,6 +1887,7 @@
   "MGT2.Dialog.Self": "Self Roll",
   "MGT2.Dialog.SkillCost": "{cha} Cost",
   "MGT2.Dialog.TimeFrame": "Timeframe",
+  "MGT2.Dialog.EditSkill": "Edit / Delete skill",
   "MGT2.Dialog.PredefinedTasks": "Predefined Tasks",
   "MGT2.Dialog.OptionalBonuses": "Optional Bonuses",
   "MGT2.Dialog.ApplyDamage.Title": "Apply Damage to {name}?",

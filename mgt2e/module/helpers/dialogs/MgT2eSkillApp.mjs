@@ -2,6 +2,7 @@ import {MgT2Item} from "../../documents/item.mjs";
 import {Tools} from "../chat/tools.mjs";
 import {MGT2} from "../config.mjs";
 import {rollSkill, skillLabel} from "../dice-rolls.mjs";
+import {MgT2AddSkillDialog} from "../add-skill-dialog.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
 
 // see: https://foundryvtt.wiki/en/development/api/applicationv2
@@ -28,13 +29,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         this.chaOnly = false;
 
         this.CHA_OPTIONS = [];
-        if (this.actor?.system) {
-            for (let c in this.actor.system.characteristics) {
-                if (this.actor.system.characteristics[c].show) {
-                    this.CHA_OPTIONS.push(c);
-                }
-            }
-        }
+        this._setChaOptions(this.skillOptions.cha);
 
         if (this.skillFqn) {
             this.skillId = this.skillFqn;
@@ -73,7 +68,6 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             }
         }
         this.value = untrainedValue;
-        this.cha = skillOptions.cha;
         this.expert = skillOptions.expert?skillOptions.expert:0;
         this.augment = 0;
         this.augdm = 0;
@@ -162,9 +156,10 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             closeOnSubmit: false
         },
         position: {
-            width: 450
+            width: 550
         },
         actions: {
+            editSkill: MgT2eSkillApp.#editSkill
         },
         window: {
             title: "MGT2.SkillRoll",
@@ -318,7 +313,10 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         return context;
     }
 
-    static async #addTargets() {
+    static async #editSkill() {
+        new MgT2AddSkillDialog(this.actor, this.skillId, this.specId).render(true);
+        this.close();
+
         this.render();
     }
 
@@ -334,6 +332,25 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         return context;
     }
 
+    _setChaOptions(list) {
+        this.CHA_OPTIONS = [];
+        if (list && list.length > 0) {
+            this.cha = null;
+            for (let c of list.split(",")) {
+                if (!this.cha) this.cha = c;
+                this.CHA_OPTIONS.push(c);
+            }
+        } else {
+            if (this.actor?.system) {
+                for (let c in this.actor.system.characteristics) {
+                    if (this.actor.system.characteristics[c].show) {
+                        this.CHA_OPTIONS.push(c);
+                    }
+                }
+            }
+        }
+    }
+
     _onRender(context, options) {
         super._onRender(context, options);
 
@@ -347,20 +364,12 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                     const data = MGT2.MGT2E_CORE.skillTasks[this.skillFqn][id-1];
                     if (data) {
                         this.target = data.target?data.target:8;
-                        if (data.cha) {
-                            if (data.cha.indexOf(",") > -1) {
-                                this.CHA_OPTIONS = [];
-                                for (let c of data.cha.split(",")) {
-                                    this.CHA_OPTIONS.push(c);
-                                }
-                                this.cha = this.CHA_OPTIONS[0];
-                            } else {
-                                this.CHA_OPTIONS.push(data.cha);
-                                this.cha = data.cha;
-                            }
-                        }
+                        this._setChaOptions(data.cha);
                         this.skillOptions.description = data.text;
                         this.skillOptions.time = data.time;
+                        if (data.dm !== undefined) {
+                            this.defaultDm = data.dm;
+                        }
                     }
                 }
 
@@ -550,17 +559,6 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             }
         }
         return effects;
-    }
-
-
-    // Despite being static, action methods have access to `this`
-    static selectTargetAction(event, target) {
-        // Do nothing. We should already have a target by this point.
-    }
-
-    rollAttack(customDM, rangeDM) {
-
-        this.close();
     }
 
 }

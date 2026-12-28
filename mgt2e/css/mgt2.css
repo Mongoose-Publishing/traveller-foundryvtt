@@ -719,9 +719,19 @@ input.spectrained {
   padding-left: 5px;
 }
 
-.skilldialog h3.skill-dialog-title {
+.skill-dialog h3.skill-dialog-title {
+  color: white;
   font-weight: bold;
-  font-size: 10pt;
+  font-size: x-large;
+}
+
+.skill-dialog h3.skill-dialog-title select.skillDialogCha {
+  color: white;
+}
+
+.skill-dialog .controls {
+  display: inline-block;
+  float: right;
 }
 
 .skillDialogRemember {
