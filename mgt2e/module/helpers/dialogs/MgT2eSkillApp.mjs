@@ -17,7 +17,9 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         this.skillFqn = skillFqn;
         this.skillOptions = skillOptions || {};
 
-        if (this.skillOptions.difficulty) {
+        if (this.skillOptions.difficulty ||
+            !(game.settings.settings.has("mgt2e-core.showDefinedTasks") && game.settings.get("mgt2e-core", "showDefinedTasks"))) {
+            // Only show predefined tasks if this is a roll direct from actor sheet.
             this.hidePredefined = true;
         }
 
@@ -243,11 +245,24 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             ]
         }
         // Pre-defined tasks
-        if (!this.hidePredefined && MGT2.MGT2E_CORE?.skillTasks && MGT2.MGT2E_CORE.skillTasks[this.skillFqn]) {
+        if (!this.hidePredefined && this.skillFqn && MGT2.MGT2E_CORE?.skillTasks && (MGT2.MGT2E_CORE.skillTasks[this.skillFqn] || MGT2.MGT2E_CORE.skillTasks[this.skillId])) {
+            this.PREDEFINED_TASKS = [];
             context.PREDEFINED_SELECT = {};
-            context.PREDEFINED_SELECT[0] = "-";
-            for (let i = 0; i < MGT2.MGT2E_CORE.skillTasks[this.skillFqn].length; i++) {
-                context.PREDEFINED_SELECT[i+1] = MGT2.MGT2E_CORE.skillTasks[this.skillFqn][i].text;
+            let i = 0;
+            context.PREDEFINED_SELECT[i++] = "-";
+            if (this.skillFqn.indexOf(".") > -1) {
+                if (MGT2.MGT2E_CORE.skillTasks[this.skillId]) {
+                    for (let j = 0; j < MGT2.MGT2E_CORE.skillTasks[this.skillId].length; j++) {
+                        context.PREDEFINED_SELECT[i++] = MGT2.MGT2E_CORE.skillTasks[this.skillId][j].text;
+                        this.PREDEFINED_TASKS.push(MGT2.MGT2E_CORE.skillTasks[this.skillId][j]);
+                    }
+                }
+            }
+            if (MGT2.MGT2E_CORE.skillTasks[this.skillFqn]) {
+                for (let j = 0; j < MGT2.MGT2E_CORE.skillTasks[this.skillFqn].length; j++) {
+                    context.PREDEFINED_SELECT[i++] = MGT2.MGT2E_CORE.skillTasks[this.skillFqn][j].text;
+                    this.PREDEFINED_TASKS.push(MGT2.MGT2E_CORE.skillTasks[this.skillFqn][j]);
+                }
             }
         }
 
@@ -361,7 +376,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 ev.stopImmediatePropagation();
                 const id = parseInt(ev.target.value) || 0;
                 if (id > 0) {
-                    const data = MGT2.MGT2E_CORE.skillTasks[this.skillFqn][id-1];
+                    const data = this.PREDEFINED_TASKS[id-1];
                     if (data) {
                         this.target = data.target?data.target:8;
                         this._setChaOptions(data.cha);

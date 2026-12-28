@@ -118,7 +118,7 @@ then
   fi
 
   echo "Publishing locally to $LOCAL_PUBLISH_DIR"
-  sed -i "s/\"version\": \".*\",/\"version\": \"${version}.${build}-DEV\",/" mgt2e/system.json
+  sed -i "s/\"version\": \".*\",/\"version\": \"${version}.${build}\",/" mgt2e/system.json
   sed -i "s#\"download\": .*#\"download\": \"$LOCAL_DOWNLOAD_URL\",#" mgt2e/system.json
   sed -i "s#\"manifest\": .*#\"manifest\": \"$LOCAL_MANIFEST_URL\",#" mgt2e/system.json
   sed -i "s#\"url\": .*foundry.*#\"url\": \"$LOCAL_URL\",#" mgt2e/system.json
@@ -127,7 +127,7 @@ then
   zip -x ./mgt2e/packs/_source/\*  -r release/mongoose-traveller.zip ./mgt2e
   cp mgt2e/system.json release/system.json
   cp -p release/* $LOCAL_PUBLISH_DIR
-  echo "Published release ${version} to ${LOCAL_MANIFEST_URL}"
+  echo "Published release ${version}.${build} to ${LOCAL_MANIFEST_URL}"
 
 else
   echo "Creating release files"
@@ -144,7 +144,7 @@ else
   cp mgt2e/system.json release/system.json
 
   sed -i "s/\(\*\*Version:\*\* \).*/\1 ${version}/g" README.md
-  echo "Created release ${version} in branch ${release}"
+  echo "Created release ${version}.${build} in branch ${release}"
 fi
 
 
