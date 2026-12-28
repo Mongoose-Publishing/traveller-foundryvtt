@@ -711,6 +711,14 @@ input.spectrained {
   padding: 5px;
 }
 
+.skill-dialog h4 {
+  margin: 8px 0 0 0;
+}
+
+.skill-dialog label {
+  padding-left: 5px;
+}
+
 .skilldialog h3.skill-dialog-title {
   font-weight: bold;
   font-size: 10pt;
@@ -730,6 +738,11 @@ input.spectrained {
 
 .skillDialogLabel {
   font-weight: bold;
+}
+
+.skillDialogPredefined {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 button.skillRoll {

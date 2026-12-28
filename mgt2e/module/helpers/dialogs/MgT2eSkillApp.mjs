@@ -16,12 +16,25 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         this.skillFqn = skillFqn;
         this.skillOptions = skillOptions || {};
 
+        if (this.skillOptions.difficulty) {
+            this.hidePredefined = true;
+        }
+
         if (skillFqn === "undefined") {
             this.skillFqn = null;
         }
         this.skillId = null;
         this.specId = null;
         this.chaOnly = false;
+
+        this.CHA_OPTIONS = [];
+        if (this.actor?.system) {
+            for (let c in this.actor.system.characteristics) {
+                if (this.actor.system.characteristics[c].show) {
+                    this.CHA_OPTIONS.push(c);
+                }
+            }
+        }
 
         if (this.skillFqn) {
             this.skillId = this.skillFqn;
@@ -206,9 +219,11 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     async _prepareContext(options) {
         // Work out dialog title.
-        options.window.title = this.skillText;
-        if (this.actor) {
-            options.window.title = `${this.actor.name} (${this.skillText})`;
+        if (options?.window?.title) {
+            options.window.title = this.skillText;
+            if (this.actor) {
+                options.window.title = `${this.actor.name} (${this.skillText})`;
+            }
         }
 
         this.ITEMS = this._findItems();
@@ -232,6 +247,15 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 { type: "submit", icon: "fa-solid fa-save", label: "Roll" }
             ]
         }
+        // Pre-defined tasks
+        if (!this.hidePredefined && MGT2.MGT2E_CORE?.skillTasks && MGT2.MGT2E_CORE.skillTasks[this.skillFqn]) {
+            context.PREDEFINED_SELECT = {};
+            context.PREDEFINED_SELECT[0] = "-";
+            for (let i = 0; i < MGT2.MGT2E_CORE.skillTasks[this.skillFqn].length; i++) {
+                context.PREDEFINED_SELECT[i+1] = MGT2.MGT2E_CORE.skillTasks[this.skillFqn][i].text;
+            }
+        }
+
         // Optional item effects
         context.OPTIONAL_BONUSES = [];
         for (const b of this.ITEMS.bonuses) {
@@ -240,11 +264,9 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
         context.CHA_SELECT = {};
         context.CHA_SELECT["-"] = "-";
-        if (this.actor?.system) {
-            for (let c in this.actor.system.characteristics) {
-                if (this.actor.system.characteristics[c].show) {
-                    context.CHA_SELECT[c] = c;
-                }
+        if (this.CHA_OPTIONS) {
+            for (let c of this.CHA_OPTIONS) {
+                context.CHA_SELECT[c] = c;
             }
         }
 
@@ -268,7 +290,17 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         }
 
         context.TIME_SELECT = {};
-        this.time = parseInt(this.skillOptions.time) || 0;
+        if (parseInt(this.skillOptions.time) > 0) {
+            this.time = parseInt(this.skillOptions.time) || 0;
+        } else if (this.skillOptions.time) {
+            this.time = 0;
+            for (let i = 1; i <= 10; i++) {
+                if (MGT2.TIMEFRAMES[i].increment === this.skillOptions.time) {
+                    this.time = i;
+                    break;
+                }
+            }
+        }
         context.TIME_SELECT[""] = "-";
         context.TIME_SELECT["faster"] = game.i18n.localize("MGT2.Base.Faster");
         context.TIME_SELECT["slower"] = game.i18n.localize("MGT2.Base.Slower");
@@ -287,7 +319,6 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     static async #addTargets() {
-        this.TARGETS = getTargetData(this.ATTACKER_TOKEN)
         this.render();
     }
 
@@ -305,15 +336,42 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     _onRender(context, options) {
         super._onRender(context, options);
+
+        const predefinedSelect = this.element.querySelector('select[data-action="predefinedTask"]');
+        if (predefinedSelect) {
+            predefinedSelect.addEventListener("change", (ev) => {
+                ev.preventDefault();
+                ev.stopImmediatePropagation();
+                const id = parseInt(ev.target.value) || 0;
+                if (id > 0) {
+                    const data = MGT2.MGT2E_CORE.skillTasks[this.skillFqn][id-1];
+                    if (data) {
+                        this.target = data.target?data.target:8;
+                        if (data.cha) {
+                            if (data.cha.indexOf(",") > -1) {
+                                this.CHA_OPTIONS = [];
+                                for (let c of data.cha.split(",")) {
+                                    this.CHA_OPTIONS.push(c);
+                                }
+                                this.cha = this.CHA_OPTIONS[0];
+                            } else {
+                                this.CHA_OPTIONS.push(data.cha);
+                                this.cha = data.cha;
+                            }
+                        }
+                        this.skillOptions.description = data.text;
+                        this.skillOptions.time = data.time;
+                    }
+                }
+
+                this.render(true);
+            });
+        }
     }
 
 
     // Despite being static, formHandler has access to `this`
-    static async formHandler(event, form, formData) {
-
-        //let customDM = parseInt(formData.object.DM);
-        console.log("Roll skill", formData.object.dm);
-
+    static async formHandler(event, form, formData){
         let dm = parseInt(formData.object.dm);
         const cha = formData.object.characteristic || null;
         const remember = formData.object.remember || false;
@@ -332,16 +390,14 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             time = Math.max(0, time - 1);
         } else if (formData.object.time === "slower") {
             dm += 2;
-            time = Math.min(10, time + 1);
+            if (time > 0) time = Math.min(10, time + 1);
         }
 
-        console.log(formData.object);
         for (const b of this.ITEMS.bonuses) {
             if (formData.object["bonus_" + b.id]) {
                 dm += parseInt(b.value);
             }
         }
-
 
         if (this.actor) {
             if (remember && this.skillId && this.actor.system.skills[this.skillId]) {

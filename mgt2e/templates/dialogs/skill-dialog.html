@@ -69,6 +69,13 @@
         </div>
     {{/if}}
 
+    {{#if PREDEFINED_SELECT}}
+        <h4>{{localize "MGT2.Dialog.PredefinedTasks"}}</h4>
+        <select class="skillDialogPredefined" name="predefined" data-action="predefinedTask">
+            {{selectOptions PREDEFINED_SELECT}}
+        </select>
+    {{/if}}
+
     {{#if OPTIONAL_BONUSES}}
         <h4>{{localize "MGT2.Dialog.OptionalBonuses"}}</h4>
         <div class="grid grid-2col">
