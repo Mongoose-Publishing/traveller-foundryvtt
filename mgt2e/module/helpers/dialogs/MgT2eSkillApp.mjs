@@ -81,6 +81,9 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         this.description = skillOptions.description;
         this.mode = skillOptions.rollMode?skillOptions.rollMode:game.settings.get("core", "rollMode");
 
+        this.toolkitId = 0;
+        this.expertId = 0;
+
         if (skillOptions.agent) {
             // This is a direct skill roll without a character.
             this.actor = null;
@@ -181,6 +184,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
     _findItems() {
         const optional = {
             expertSystems: [],
+            skillActions: [],
             bonuses: []
         };
         let index = 0;
@@ -190,14 +194,26 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         }
         const effectFqn = "system.skills." + this.skillFqn.replaceAll(/\./g, ".specialities.");
         for (const item of this.actor.items) {
-            if (["equipped", "body"].includes(item.system.status) && item.system.computer?.software) {
+            if (["equipped", "body", "carried"].includes(item.system.status) && item.system.computer?.software) {
                 for (const id of item.system.computer.software) {
                     const sw = this.actor.items.get(id);
                     if (sw.system.software?.skill === this.skillFqn) {
                         optional.expertSystems.push(sw);
                     }
                 }
-            } else if (["equipped", "BODY"].includes(item.system.status) && item.system.optionalAugment) {
+            }
+            if (["equipped", "BODY", "carried"].includes(item.system.status) && item.system.skillActions) {
+                for (const id in item.system.skillActions) {
+                    const action = item.system.skillActions[id];
+                    if (action?.skill === this.skillFqn) {
+                        optional.skillActions.push({
+                           item: item,
+                           action: action
+                        });
+                    }
+                }
+            }
+            if (["equipped", "BODY"].includes(item.system.status) && item.system.optionalAugment) {
                 if (item.effects) {
                     for (const e of item.effects) {
                         for (const c of e.changes) {
@@ -239,6 +255,8 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             boonBane: this.boonBane,
             description: this.skillOptions.description,
             expert: this.expert,
+            expertId: this.expertId,
+            toolkitId: this.toolkitId,
             cost: this.skillOptions.cost?this.skillOptions.cost:null,
             buttons: [
                 { type: "submit", icon: "fa-solid fa-save", label: "Roll" }
@@ -270,6 +288,27 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         context.OPTIONAL_BONUSES = [];
         for (const b of this.ITEMS.bonuses) {
             context.OPTIONAL_BONUSES.push(b);
+        }
+
+        if (this.ITEMS.skillActions?.length > 0) {
+            context.TOOLKIT_SELECT = {};
+            context.TOOLKIT_SELECT[0] = "-";
+            for (const t in this.ITEMS.skillActions) {
+                const action = this.ITEMS.skillActions[parseInt(t)];
+                context.TOOLKIT_SELECT[parseInt(t)+1] = `${action.item.name} (${action.action.name}) [${action.action.dm}]`;
+                if (action.action.text) {
+                    context.TOOLKIT_SELECT[parseInt(t)+1] += ` - ${action.action.text}`;
+                }
+            }
+        }
+
+        if (this.ITEMS.expertSystems?.length > 0) {
+            context.SOFTWARE_SELECT = {};
+            context.SOFTWARE_SELECT[0] = "-";
+            for (const s in this.ITEMS.expertSystems) {
+                const software = this.ITEMS.expertSystems[parseInt(s)];
+                context.SOFTWARE_SELECT[parseInt(s)+1] = `${software.name}`;
+            }
         }
 
         context.CHA_SELECT = {};
@@ -324,6 +363,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             }
         } else {
         }
+        console.log("CONTEXT", context);
 
         return context;
     }
@@ -385,9 +425,48 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                         if (data.dm !== undefined) {
                             this.defaultDm = data.dm;
                         }
+                        if (data.cost !== undefined) {
+                            this.skillOptions.cost = data.cost;
+                        }
                     }
                 }
-
+                this.render(true);
+            });
+        }
+        const actionSelect = this.element.querySelector('select[data-action="actionTask"]');
+        if (actionSelect) {
+            actionSelect.addEventListener("change", (ev) => {
+               ev.preventDefault();
+               ev.stopImmediatePropagation();
+               const id = parseInt(ev.target.value) || 0;
+               if (id > 0) {
+                   const data = this.ITEMS.skillActions[id-1];
+                   this.defaultDm = data.action.dm;
+                   if (!this.skillOptions.description) {
+                       this.skillOptions.description = data.action.text;
+                   }
+                   if (!this.skillOptions.time) {
+                       this.skillOptions.time = data.action.time;
+                   }
+               }
+               this.toolkitId = id;
+               this.render(true);
+            });
+        }
+        const expertSelect = this.element.querySelector('select[data-action="expertBonus"]');
+        if (expertSelect) {
+            expertSelect.addEventListener("change", (ev) => {
+                ev.preventDefault();
+                ev.stopImmediatePropagation();
+                const id = parseInt(ev.target.value) || 0;
+                if (id > 0) {
+                    const item = this.ITEMS.expertSystems[id-1];
+                    const level = parseInt(item.system.software?.skillLevel)||0;
+                    this.expert = level;
+                } else {
+                    this.expert = 0;
+                }
+                this.expertId = id;
                 this.render(true);
             });
         }
@@ -452,7 +531,9 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             options.agent = this.skillOptions.agent;
             options.level = this.skillOptions.level;
         }
-        if (this.skillOptions.expert) {
+        if (this.expert) {
+            options.expert = this.expert;
+        } else if (this.skillOptions.expert) {
             options.expert = this.skillOptions.expert;
         }
         await rollSkill(this.actor, this.skillFqn, options);

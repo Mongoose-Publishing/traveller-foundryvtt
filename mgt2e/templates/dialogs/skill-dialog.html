@@ -89,6 +89,20 @@
         </div>
     {{/if}}
 
+    {{#if TOOLKIT_SELECT}}
+        <h4>{{localize "MGT2.Dialog.TaskBonusesFromItems"}}</h4>
+        <select class="skillDialogPredefined" name="toolkits" data-action="actionTask">
+            {{selectOptions TOOLKIT_SELECT selected=toolkitId}}
+        </select>
+    {{/if}}
+
+    {{#if SOFTWARE_SELECT}}
+        <h4>{{localize "MGT2.Dialog.BonusesFromSoftware"}}</h4>
+        <select class="skillDialogPredefined" name="toolkits" data-action="expertBonus">
+            {{selectOptions SOFTWARE_SELECT selected=expertId}}
+        </select>
+    {{/if}}
+
     <div class="grid grid-2col">
         <div class="skill-boon">
             <label for="rollmode" class="skillDialogLabel">{{localize "MGT2.Dialog.RollMode"}}</label>

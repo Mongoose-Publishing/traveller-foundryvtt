@@ -1651,10 +1651,8 @@ export class MgT2ItemSheet extends foundry.appv1.sheets.ItemSheet {
     }
 
     rollSkillAction(id) {
-        console.log("rollSkillAction: " + id);
         if (this.item.system.skillActions[id]) {
             const action = this.item.system.skillActions[id];
-            console.log(action);
 
             if (this.item.parent) {
                 let description = action.name;
@@ -1672,7 +1670,7 @@ export class MgT2ItemSheet extends foundry.appv1.sheets.ItemSheet {
                 }
                 game.mgt2e.rollSkillMacro(action.skill, options);
             } else {
-                console.log("No actor parent");
+                ui.notifications.error(game.i18n.localize("MGT2.Error.SkillTaskNoParent"));
             }
         }
     }

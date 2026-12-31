@@ -1,5 +1,22 @@
 # Release Notes
 
+# 0.26.1 (Beta)
+
+* Updated skill dialog to use the new v2 APIs. This has added the opportunity for new
+  features.
+* Skill dialog allows faster/slower options to be used, plus tasks can define a time frame
+  (seconds, minutes, hours etc) when using macros or skill tasks.
+* Support for optional skill bonuses. Augments can be marked as 'optional', so their bonuses
+  won't be applied automatically. The skill dialog will list optional bonuses and allow them
+  to be selected. Designed for racial bonuses that apply in certain situations (such as a recon
+  bonus that only affects hearing).
+* Fixed Foundry v14 issue where attack dialog wasn't finding the list of tokens in the field
+  of vision, due to changes in v14 data structures.
+* Improvements to fractional weapon ranges.
+* Vehicle additions. AFV and Tracked now don't both reduce speed. Fixes to armour. Changes for
+  sensors and seating. Work on vehicle criticals, though these are not yet functional.
+* Additional Spanish translations
+
 # 0.26.0 (Beta)
 
 Includes a migration (to schema 11). This updates internal skill names to fix some spelling

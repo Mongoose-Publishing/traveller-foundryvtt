@@ -1150,7 +1150,7 @@ export async function rollSkill(actor, skill, options) {
                 expert = Number(skill.expert);
             }
             value = parseInt(expert) - 1;
-            skillNotes = "Expert Software/" + value;
+            skillNotes = "Expert Software/" + expert;
         } else if (speciality && speciality.expert && (cha === "INT" || cha === "EDU")) {
             let expert = 0;
             if (Number(options.expert) > expert) {
@@ -1160,7 +1160,7 @@ export async function rollSkill(actor, skill, options) {
                 expert = Number(speciality.expert);
             }
             value = parseInt(expert) - 1;
-            skillNotes = "Expert Software";
+            skillNotes = "Expert Software/" + expert;
         } else {
             untrainedCheck = true;
         }
