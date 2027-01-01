@@ -193,6 +193,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             return optional;
         }
         const effectFqn = "system.skills." + this.skillFqn.replaceAll(/\./g, ".specialities.");
+        const baseFqn = this.skillFqn.replaceAll(/\..*/g, "");
         for (const item of this.actor.items) {
             if (["equipped", "body", "carried"].includes(item.system.status) && item.system.computer?.software) {
                 for (const id of item.system.computer.software) {
@@ -205,7 +206,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             if (["equipped", "BODY", "carried"].includes(item.system.status) && item.system.skillActions) {
                 for (const id in item.system.skillActions) {
                     const action = item.system.skillActions[id];
-                    if (action?.skill === this.skillFqn) {
+                    if (action?.skill === this.skillFqn || action?.skill === baseFqn) {
                         optional.skillActions.push({
                            item: item,
                            action: action
@@ -292,7 +293,8 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
         if (this.ITEMS.skillActions?.length > 0) {
             context.TOOLKIT_SELECT = {};
-            context.TOOLKIT_SELECT[0] = "-";
+            let i = 0;
+            context.TOOLKIT_SELECT[i++] = "-";
             for (const t in this.ITEMS.skillActions) {
                 const action = this.ITEMS.skillActions[parseInt(t)];
                 context.TOOLKIT_SELECT[parseInt(t)+1] = `${action.item.name} (${action.action.name}) [${action.action.dm}]`;
