@@ -297,9 +297,14 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             context.TOOLKIT_SELECT[i++] = "-";
             for (const t in this.ITEMS.skillActions) {
                 const action = this.ITEMS.skillActions[parseInt(t)];
-                context.TOOLKIT_SELECT[parseInt(t)+1] = `${action.item.name} (${action.action.name}) [${action.action.dm}]`;
+                context.TOOLKIT_SELECT[parseInt(t)+1] = `${action.item.name} (${action.action.name})`;
+                if (action.action.dm) {
+                    const dm = parseInt(action.action.dm) || 0;
+                    context.TOOLKIT_SELECT[parseInt(t)+1] += ` [${(dm>=0)?`+${dm}`:dm}]`;
+                }
                 if (action.action.text) {
-                    context.TOOLKIT_SELECT[parseInt(t)+1] += ` - ${action.action.text}`;
+                    context.TOOLKIT_SELECT[parseInt(t)+1] += ` - $
+                }{action.action.text}`;
                 }
             }
         }
