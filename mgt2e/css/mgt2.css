@@ -783,8 +783,8 @@ input.skillDialogDM {
 
 .roll-effects-title {
   font-weight: bold;
-  font-size: 8.5pt;
-  color: #806020;
+  font-size: smaller;
+  color: white;
   display: block;
   margin-bottom: 2px;
 }
@@ -798,16 +798,15 @@ input.skillDialogDM {
 .roll-effect-entry {
   display: flex;
   justify-content: space-between;
-  font-size: 8pt;
+  font-size: smaller;
   padding: 1px 2px;
   border-radius: 3px;
-  background: rgba(192, 160, 96, 0.08);
   margin-bottom: 1px;
 }
 
 .roll-effect-name {
   font-style: italic;
-  color: #504020;
+  color: #A0A0A0;
   flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -817,7 +816,7 @@ input.skillDialogDM {
 
 .roll-effect-detail {
   font-weight: bold;
-  color: #304020;
+  color: #909090;
   white-space: nowrap;
   padding-left: 6px;
 }
@@ -2675,5 +2674,10 @@ ol.actor-items li.item-status- {
 }
 
 select.trait-select {
+  width: 100%;
+}
+
+.skill-dialog .form-footer button {
+  flex: 1;
   width: 100%;
 }

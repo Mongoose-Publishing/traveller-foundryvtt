@@ -106,8 +106,8 @@ export class MgT2VehicleDamageApp extends HandlebarsApplicationMixin(Application
             }
         }
         if (this.structureDamage >= 1) {
-            // Vehicle criticals disabled.
-            await this.rollVehicleCritical(this.structureDamage);
+            // TODO: Vehicle criticals disabled.
+            // await this.rollVehicleCritical(this.structureDamage);
         }
 
         const context = {

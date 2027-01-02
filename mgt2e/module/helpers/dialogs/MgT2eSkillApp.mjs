@@ -169,7 +169,8 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
         window: {
             title: "MGT2.SkillRoll",
             resizable: true
-        }
+        },
+        classes: [ "skill-dialog" ]
     }
 
     static PARTS = {
@@ -259,8 +260,9 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             expertId: this.expertId,
             toolkitId: this.toolkitId,
             cost: this.skillOptions.cost?this.skillOptions.cost:null,
+            rollEffects: this._collectRollEffects(),
             buttons: [
-                { type: "submit", icon: "fa-solid fa-save", label: "Roll" }
+                { type: "submit", icon: "fa-solid fa-dice", label: "Roll skill" }
             ]
         }
         // Pre-defined tasks
@@ -300,11 +302,10 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 context.TOOLKIT_SELECT[parseInt(t)+1] = `${action.item.name} (${action.action.name})`;
                 if (action.action.dm) {
                     const dm = parseInt(action.action.dm) || 0;
-                    context.TOOLKIT_SELECT[parseInt(t)+1] += ` [${(dm>=0)?`+${dm}`:dm}]`;
+                    context.TOOLKIT_SELECT[parseInt(t)+1] += ` [${(dm>=0)?("+"+dm):dm}]`;
                 }
                 if (action.action.text) {
-                    context.TOOLKIT_SELECT[parseInt(t)+1] += ` - $
-                }{action.action.text}`;
+                    context.TOOLKIT_SELECT[parseInt(t)+1] += ` - ${action.action.text}`;
                 }
             }
         }
@@ -531,7 +532,6 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
             "failure": this.skillOptions.failure,
             "cost": this.skillOptions.cost,
             "time": time,
-            "rollEffects": this._collectRollEffects(),
             "rollMode": rollMode
         };
         if (this.skillOptions.agent) {
@@ -570,6 +570,7 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 : effect.name;
 
             const relevantChanges = [];
+
             for (const change of effect.changes) {
                 const key = change.key;
                 // Characteristic-based effects for the current cha
@@ -661,6 +662,19 @@ export class MgT2eSkillApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 }
             }
         }
+
+        console.log("COLLECT");
+        console.log(this.skillData);
+        if (parseInt(this.skillData?.bonus)||0 !== 0) {
+            effects.push({
+                name: this.skillData.notes,
+                typeLabel: "Bonus",
+                label: "label",
+                target: this.skillData.id
+            })
+        }
+
+
         return effects;
     }
 
